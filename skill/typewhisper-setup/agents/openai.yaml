@@ -1,0 +1,4 @@
+interface:
+  display_name: "Speechless 配置"
+  short_description: "Configure Speechless dictation, built-in engines, plugins and optional workflows"
+  default_prompt: "使用此 Skill 协助我配置 Speechless。先确认语音识别使用腾讯云混元还是本机 Qwen3，并说明 Speechless 首次引导和内置插件。"

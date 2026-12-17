@@ -1,0 +1,15 @@
+{
+  "id": "local.tencentcloud.asr",
+  "name": "腾讯云实时语音识别",
+  "version": "1.1.0",
+  "minHostVersion": "1.9.0",
+  "sdkCompatibilityVersion": "v1",
+  "minOSVersion": "14.0",
+  "supportedArchitectures": ["arm64"],
+  "author": "TypeWhisper 配置 Skill",
+  "description": "腾讯云混元 ASR 3.0 实时听写与热词",
+  "category": "transcription",
+  "locality": "cloud",
+  "principalClass": "TencentASRPlugin",
+  "capabilities": ["live-dictation"]
+}

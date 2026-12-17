@@ -13,6 +13,10 @@
 - 首次启动仅提供两条语音识别路径：**腾讯云混元 ASR 3.0（云端）**与**本机 Qwen3 ASR（离线优先）**。腾讯云密钥仅由使用者本人在本机钥匙串保存；Qwen3 模型约 2.5 GB，按实际磁盘和插件状态展示。
 - 可选本地整理、仅复制工作流及其他高级扩展作为后续可选能力，不在首次引导中伪造开关；可在设置页按需配置。
 
+## 配置 Skill
+
+仓库根的 [`skill/typewhisper-setup/`](skill/typewhisper-setup/) 提供面向 GitHub 用户的 Speechless 配置 Skill（兼容旧名称 `typewhisper-setup`）：从首次引导的腾讯云混元或本机 Qwen3 选择开始，说明内置插件与 `ForkAssets` 的用法，并保留官方 TypeWhisper 1.9.0 的手工迁移路径。入口见 [SKILL.md](skill/typewhisper-setup/SKILL.md)，内含安装、路由、设置备份、外设、会议、验收与验证边界参考。
+
 ---
 
 

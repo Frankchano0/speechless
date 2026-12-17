@@ -1,0 +1,189 @@
+{
+  "appVersion": "1.9.0",
+  "dictionaryEntries": [
+    {
+      "caseSensitive": false,
+      "isEnabled": true,
+      "original": "Tableau",
+      "source": "manual",
+      "type": "term"
+    },
+    {
+      "caseSensitive": false,
+      "isEnabled": true,
+      "original": "Q一",
+      "replacement": "Q1",
+      "source": "manual",
+      "type": "correction"
+    }
+  ],
+  "exportedAt": "2026-12-15T06:00:00Z",
+  "history": [],
+  "hotkeys": {
+    "copyLastTranscriptionHotkeys": [
+      {
+        "isDoubleTap": false,
+        "isFn": false,
+        "keyCode": 9,
+        "modifierFlags": 393216,
+        "modifierKeyCodes": []
+      }
+    ],
+    "recentTranscriptionsHotkeys": [
+      {
+        "isDoubleTap": false,
+        "isFn": false,
+        "keyCode": 8,
+        "modifierFlags": 393216,
+        "modifierKeyCodes": []
+      }
+    ],
+    "recorderToggleHotkeys": [
+      {
+        "isDoubleTap": false,
+        "isFn": false,
+        "keyCode": 15,
+        "modifierFlags": 8650752,
+        "modifierKeyCodes": []
+      }
+    ],
+    "toggleHotkeys": [
+      {
+        "isDoubleTap": false,
+        "isFn": false,
+        "keyCode": 65535,
+        "modifierFlags": 9175040,
+        "modifierKeyCodes": [
+          59,
+          58
+        ]
+      }
+    ]
+  },
+  "plugins": [],
+  "preferences": {
+    "audioDuckingEnabled": false,
+    "mediaPauseEnabled": true,
+    "recorderLivePreviewEnabled": true,
+    "selectedLanguage": "auto",
+    "soundFeedbackEnabled": true,
+    "transcribeShortQuietClipsAggressively": false,
+    "audioDuckingLevel": 0.1,
+    "showMenuBarIcon": true,
+    "cancellationBehavior": "doubleEscape",
+    "preserveClipboard": true,
+    "dictationRecoveryLanguage": "auto",
+    "dictationRecoveryRetentionDays": 30,
+    "transcriptionNumberNormalizationEnabled": true,
+    "transcriptionNumberNormalizationMinimumValue": 10,
+    "fileTranscriptionLanguage": "auto",
+    "recorderMicEnabled": true,
+    "recorderSystemAudioEnabled": false,
+    "recorderOutputFormat": "wav"
+  },
+  "profiles": [],
+  "promptActions": [
+    {
+      "cloudModel": "qwen3.5:9b-4k",
+      "icon": "globe",
+      "isEnabled": true,
+      "localId": "11111111-1111-4111-8111-111111111111",
+      "name": "翻译",
+      "prompt": "将文本翻译为用户要求的目标语言。若文本以「语音指令，翻译」「语音指令：翻译」「语音指令翻译」或「翻译一下」开头，先删除该开头。若没有说明目标语言，中文翻译成英文，英文翻译成简体中文。保留专有名词、产品名、字段名、数字和格式。只输出译文。",
+      "providerType": "openai-compatible",
+      "temperatureModeRaw": "inheritProviderSetting"
+    },
+    {
+      "cloudModel": "qwen3.5:9b-4k",
+      "icon": "questionmark.circle",
+      "isEnabled": true,
+      "localId": "22222222-2222-4222-8222-222222222222",
+      "name": "回答问题",
+      "prompt": "直接回答用户的问题。若文本以「语音指令，回答」「语音指令：回答」「语音指令回答」「千问请告诉我」或「大语言模型告诉我」开头，先删除该开头。答案要清晰、准确；涉及多个要点时分条列述。基于常识和语义回答，不编造具体来源。中英混合时保留英文词组和专有名词。",
+      "providerType": "openai-compatible",
+      "temperatureModeRaw": "inheritProviderSetting"
+    },
+    {
+      "cloudModel": "qwen3.5:9b-4k",
+      "icon": "text.badge.checkmark",
+      "isEnabled": true,
+      "localId": "33333333-3333-4333-8333-333333333333",
+      "name": "优化语言表达",
+      "prompt": "将文本重新表达。若文本开头或结尾含「帮我优化语言表达」，先删除该触发语。去除口头重复和赘词，调整语序和衔接，使表达自然、清晰、专业。保留原意、事实、数字、专有名词、语气与语言；不补充信息，不改变结论。只输出优化后的文本。",
+      "providerType": "openai-compatible",
+      "temperatureModeRaw": "inherit",
+      "temperatureValue": 0.0
+    },
+    {
+      "cloudModel": "qwen3.5:9b-4k",
+      "icon": "list.bullet.indent",
+      "isEnabled": true,
+      "localId": "44444444-4444-4444-8444-444444444444",
+      "name": "整理",
+      "prompt": "将文本整理为清晰、结构化的内容。若文本以「整理一下」「语音指令，整理」「语音指令：整理」「语音指令整理」「帮我整理一下」或「帮助我整理一下」开头，先删除该开头。识别主题、事实、决策、问题、待办和下一步；篇幅较长时使用标题和分组，必要时使用列表。保留原意、细节、数字、日期和专有名词；不编造信息。只输出整理后的文本。",
+      "providerType": "openai-compatible",
+      "temperatureModeRaw": "inherit",
+      "temperatureValue": 0.0
+    },
+    {
+      "cloudModel": "qwen3.5:9b-4k",
+      "icon": "text.justify",
+      "isEnabled": true,
+      "localId": "55555555-5555-4555-8555-555555555555",
+      "name": "总结",
+      "prompt": "将文本总结为可直接阅读的摘要。若文本以「总结一下」「总结下」「请总结」「语音指令，总结」「语音指令：总结」「语音指令总结」「帮我总结一下」或「帮我总结下」开头，先删除该开头。简短内容使用一段话；较长内容按主题分组并突出关键信息、决策、风险、结论和下一步。保留原文的关键事实、数字、时间与专有名词；不编造信息。只输出总结结果。",
+      "providerType": "openai-compatible",
+      "temperatureModeRaw": "inherit",
+      "temperatureValue": 0.0
+    },
+    {
+      "cloudModel": "qwen3.5:9b-4k",
+      "icon": "checklist",
+      "isEnabled": true,
+      "localId": "66666666-6666-4666-8666-666666666666",
+      "name": "待办",
+      "prompt": "将文本转换为明确的待办事项。若文本以「待办」「语音指令，待办」「语音指令：待办」「语音指令待办」或「帮我列待办」开头，先删除该开头。每项使用可执行动词；保留原文中已给出的负责人、截止时间和上下文。没有明确待办时，输出「未识别到明确待办事项」。不编造负责人、日期或任务。只输出待办列表。",
+      "providerType": "openai-compatible",
+      "temperatureModeRaw": "inherit",
+      "temperatureValue": 0.0
+    }
+  ],
+  "schemaVersion": 1,
+  "snippets": [
+    {
+      "caseSensitive": false,
+      "isEnabled": true,
+      "replacement": "本次内容经口述输入后人工复核。",
+      "trigger": "输入复核说明"
+    }
+  ],
+  "workflows": [
+    {
+      "behavior": {
+        "cloudModel": "qwen3.5:9b-4k",
+        "fineTuning": "",
+        "providerId": "openai-compatible",
+        "settings": {
+          "instruction": "将听写文本交给本机语义路由器。它会根据听写开头的语音指令处理转写、原样输入、优化表达、整理、总结、待办、翻译和问答。"
+        }
+      },
+      "isEnabled": true,
+      "name": "转写校对（仅复制）",
+      "output": {
+        "autoEnter": false,
+        "autoEnterModeRaw": "never",
+        "targetActionPluginId": "copy-to-clipboard"
+      },
+      "sortOrder": 0,
+      "template": "custom",
+      "trigger": {
+        "appBundleIdentifiers": [],
+        "hotkeyBehavior": "startDictation",
+        "hotkeys": [],
+        "kind": "global",
+        "websitePatterns": []
+      }
+    }
+  ],
+  "updateChannel": null
+}

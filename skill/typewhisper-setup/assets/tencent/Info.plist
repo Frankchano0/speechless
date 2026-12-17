@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleIdentifier</key><string>local.tencentcloud.asr</string>
+    <key>CFBundleExecutable</key><string>TencentASRPlugin</string>
+    <key>CFBundlePackageType</key><string>BNDL</string>
+    <key>CFBundleName</key><string>腾讯云实时语音识别</string>
+    <key>CFBundleVersion</key><string>2</string>
+    <key>CFBundleShortVersionString</key><string>1.1.0</string>
+    <key>NSPrincipalClass</key><string>TencentASRPlugin</string>
+</dict>
+</plist>
