@@ -1,6 +1,6 @@
-// Decides what the extension tells TypeWhisper about the active tab.
+// Decides what the extension tells Speechless about the active tab.
 
-/** TypeWhisper drops a report after three minutes, so it is repeated well before. */
+/** Speechless drops a report after three minutes, so it is repeated well before. */
 export const REFRESH_INTERVAL_MS = 55_000;
 
 /**

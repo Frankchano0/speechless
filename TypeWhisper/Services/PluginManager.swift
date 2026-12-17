@@ -1437,7 +1437,6 @@ final class PluginManager: ObservableObject {
     /// custom server keeps its key on this Mac.
     var syncablePluginKeys: [SyncablePluginKey] {
         loadedPlugins.compactMap {
-            guard !SharedAPIKeyEndpointPolicy.keepsKeyLocal(pluginId: $0.manifest.id) else { return nil }
             return SyncablePluginKey(pluginId: $0.manifest.id, pluginName: $0.manifest.name)
         }
     }

@@ -1,0 +1,16 @@
+{
+  "id": "com.frank.typewhisper.clipboard-only",
+  "name": "Clipboard Only",
+  "version": "1.0.0",
+  "minHostVersion": "1.6.0",
+  "sdkCompatibilityVersion": "v1",
+  "minOSVersion": "14.0",
+  "supportedArchitectures": [
+    "arm64"
+  ],
+  "author": "Frank",
+  "description": "Copy the final dictation result to the clipboard without inserting it into the focused text field.",
+  "category": "action",
+  "iconSystemName": "doc.on.clipboard",
+  "principalClass": "ClipboardOnlyPlugin"
+}

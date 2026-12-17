@@ -1,4 +1,4 @@
-// Client for the TypeWhisper local HTTP API. The extension's host permissions
+// Client for the Speechless local HTTP API. The extension's host permissions
 // for 127.0.0.1 let the service worker and popup call it without CORS headers.
 
 export const DEFAULT_PORT = 8978;
@@ -39,7 +39,7 @@ export async function apiRequest(connection, method, path, options = {}) {
       signal: AbortSignal.timeout(timeoutMs),
     });
   } catch {
-    throw new APIError("offline", "TypeWhisper is not reachable");
+    throw new APIError("offline", "Speechless is not reachable");
   }
 
   const text = await response.text();

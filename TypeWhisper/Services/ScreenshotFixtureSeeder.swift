@@ -11,10 +11,10 @@ extension ServiceContainer {
         let content = language.content
         let variant = ScreenshotFixtureVariant.current
 
-        licenseService.usageIntent = variant.hasPremiumAccess ? .workSolo : .personalOSS
-        licenseService.licenseStatus = variant.hasPremiumAccess ? .active : .unlicensed
-        licenseService.licenseTier = variant.hasPremiumAccess ? .individual : nil
-        licenseService.licenseIsLifetime = variant.hasPremiumAccess
+        licenseService.usageIntent = .personalOSS
+        licenseService.licenseStatus = .unlicensed
+        licenseService.licenseTier = nil
+        licenseService.licenseIsLifetime = false
         licenseService.supporterStatus = .unlicensed
         licenseService.supporterTier = nil
         premiumAccountService.prepareScreenshotFixture(hasPremiumAccess: variant.hasPremiumAccess)
@@ -35,7 +35,7 @@ extension ServiceContainer {
             audioRecorderViewModel.prepareScreenshotQueueFixture()
         }
         if AppConstants.screenshotState == "recorder-meetings" {
-            SettingsNavigationCoordinator.shared.recorderPart = .meetings
+            SettingsNavigationCoordinator.shared.recorderPart = .recorder
         }
         seedScreenshotRecorderFolders(state: AppConstants.screenshotState)
 
@@ -295,7 +295,7 @@ extension ServiceContainer {
             }
             record.source = source
             record.originDeviceID = source == .mac
-                ? historySyncPreferences.deviceID
+                ? ""
                 : "screenshot-iphone-history"
             record.originPlatformRaw = switch source {
             case .appleWatch: "watchOS"

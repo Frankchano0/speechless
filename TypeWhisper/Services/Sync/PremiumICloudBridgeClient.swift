@@ -1,128 +1,69 @@
 import Foundation
 
+struct PremiumICloudBridgeReport: Codable, Equatable, Sendable {
+    let uploaded: Int
+    let downloaded: Int
+    let deleted: Int
+
+    init(uploaded: Int = 0, downloaded: Int = 0, deleted: Int = 0) {
+        self.uploaded = uploaded
+        self.downloaded = downloaded
+        self.deleted = deleted
+    }
+}
+
+enum PremiumICloudBridgeError: LocalizedError {
+    case serviceUnavailable
+
+    var errorDescription: String? {
+        "Cloud sync is unavailable in this build."
+    }
+}
+
 protocol PremiumICloudBridging: Sendable {
     var isAvailable: Bool { get }
     var localFolderURL: URL? { get }
-
-    /// Mirrors the local sync package and the iCloud container.
-    @discardableResult
     func synchronize() async throws -> PremiumICloudBridgeReport
     func deleteRemotePackage() async throws
     func removeDevice(_ deviceID: String) async throws
 }
 
-enum PremiumICloudBridgeFactory {
-    static func makeDefault() -> any PremiumICloudBridging {
-        #if APPSTORE
-        AppStoreICloudMirror()
-        #else
-        PremiumICloudBridgeClient()
-        #endif
+struct NoopPremiumICloudBridge: PremiumICloudBridging {
+    let isAvailable = false
+    let localFolderURL: URL? = nil
+
+    func synchronize() async throws -> PremiumICloudBridgeReport {
+        throw PremiumICloudBridgeError.serviceUnavailable
+    }
+
+    func deleteRemotePackage() async throws {
+        throw PremiumICloudBridgeError.serviceUnavailable
+    }
+
+    func removeDevice(_ deviceID: String) async throws {
+        throw PremiumICloudBridgeError.serviceUnavailable
     }
 }
 
-private final class PremiumICloudBridgeReplyGate: @unchecked Sendable {
-    private let lock = NSLock()
-    private var continuation: CheckedContinuation<PremiumICloudBridgeReport, Error>?
-
-    init(continuation: CheckedContinuation<PremiumICloudBridgeReport, Error>) {
-        self.continuation = continuation
-    }
-
-    func finish(with result: Result<PremiumICloudBridgeReport, Error>) {
-        let pendingContinuation = lock.withLock {
-            let pendingContinuation = continuation
-            self.continuation = nil
-            return pendingContinuation
-        }
-        pendingContinuation?.resume(with: result)
+enum PremiumICloudBridgeFactory {
+    static func makeDefault() -> any PremiumICloudBridging {
+        NoopPremiumICloudBridge()
     }
 }
 
 final class PremiumICloudBridgeClient: PremiumICloudBridging, @unchecked Sendable {
-    let isAvailable: Bool
-    let localFolderURL: URL?
+    let isAvailable = false
+    let localFolderURL: URL? = nil
 
-    private let serviceName: String
-
-    init(
-        bundle: Bundle = .main,
-        fileManager: FileManager = .default,
-        serviceName: String? = nil
-    ) {
-        self.serviceName = serviceName
-            ?? PremiumICloudBridgeConstants.serviceBundleIdentifier(
-                infoDictionary: bundle.infoDictionary
-            )
-        localFolderURL = PremiumICloudBridgeConstants.localRootURL(
-            bundle: bundle,
-            fileManager: fileManager
-        )
-        isAvailable = localFolderURL != nil && fileManager.fileExists(
-            atPath: PremiumICloudBridgeConstants.embeddedServiceURL(bundle: bundle).path
-        )
-    }
-
-    @discardableResult
     func synchronize() async throws -> PremiumICloudBridgeReport {
-        try await perform { proxy, reply in
-            proxy.synchronize(reply: reply)
-        }
+        throw PremiumICloudBridgeError.serviceUnavailable
     }
 
     func deleteRemotePackage() async throws {
-        try await perform { proxy, reply in
-            proxy.deleteRemotePackage(reply: reply)
-        }
+        throw PremiumICloudBridgeError.serviceUnavailable
     }
 
     func removeDevice(_ deviceID: String) async throws {
-        try await perform { proxy, reply in
-            proxy.removeDevice(deviceID, reply: reply)
-        }
-    }
-
-    @discardableResult
-    private func perform(
-        _ operation: @escaping (
-            PremiumICloudBridgeXPCProtocol,
-            @escaping (Data) -> Void
-        ) -> Void
-    ) async throws -> PremiumICloudBridgeReport {
-        guard isAvailable else {
-            throw PremiumICloudBridgeError.serviceUnavailable
-        }
-        return try await withCheckedThrowingContinuation { continuation in
-            let gate = PremiumICloudBridgeReplyGate(continuation: continuation)
-            let connection = NSXPCConnection(serviceName: serviceName)
-            connection.remoteObjectInterface = NSXPCInterface(
-                with: PremiumICloudBridgeXPCProtocol.self
-            )
-            connection.interruptionHandler = {
-                gate.finish(with: .failure(PremiumICloudBridgeError.serviceUnavailable))
-            }
-            connection.invalidationHandler = {
-                gate.finish(with: .failure(PremiumICloudBridgeError.serviceUnavailable))
-            }
-            connection.resume()
-
-            guard let proxy = connection.remoteObjectProxyWithErrorHandler({ error in
-                gate.finish(with: .failure(error))
-                connection.invalidate()
-            }) as? PremiumICloudBridgeXPCProtocol else {
-                gate.finish(with: .failure(PremiumICloudBridgeError.serviceUnavailable))
-                connection.invalidate()
-                return
-            }
-            operation(proxy) { data in
-                let reply = PremiumICloudBridgeReply.decoded(from: data)
-                if let failure = reply.failure {
-                    gate.finish(with: .failure(failure))
-                } else {
-                    gate.finish(with: .success(reply.report))
-                }
-                connection.invalidate()
-            }
-        }
+        throw PremiumICloudBridgeError.serviceUnavailable
     }
 }

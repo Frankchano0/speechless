@@ -1,0 +1,21 @@
+Speechless Third-Party Notice
+===========================
+
+Speechless is a modified fork of TypeWhisper, licensed under the GNU General
+Public License version 3 (GPLv3). The complete corresponding source code for
+this fork is provided under GPLv3.
+
+Upstream project: TypeWhisper
+Upstream copyright: Copyright (c) 2026 TypeWhisper Contributors
+Upstream license: GPLv3 (see LICENSE in this repository)
+
+Speechless was renamed to comply with the upstream TypeWhisper trademark policy
+(TRADEMARK.md). Speechless is not an official TypeWhisper product and is not
+affiliated with or endorsed by the TypeWhisper project or its team. No rights to
+the TypeWhisper name, logo, or official app icon are granted by GPLv3 or by use
+of this fork.
+
+Modifications in this fork remove commercial Premium/licensing and iCloud sync
+UI, keep the community plugin marketplace and local workflows, and provide a
+first-run wizard limited to Tencent Cloud Hunyuan ASR 3.0 and local Qwen3 ASR.
+The original GPLv3 LICENSE file is retained unchanged.

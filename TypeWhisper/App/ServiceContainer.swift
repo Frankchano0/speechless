@@ -86,7 +86,6 @@ final class ServiceContainer: ObservableObject {
     let promptActionService: PromptActionService
     let promptProcessingService: PromptProcessingService
     let pluginManager: PluginManager
-    let apiKeySyncService: APIKeySyncService
     let pluginRegistryService: PluginRegistryService
     let termPackRegistryService: TermPackRegistryService
     let localTermPackStore: LocalTermPackStore
@@ -152,7 +151,7 @@ final class ServiceContainer: ObservableObject {
                 SettingsNavigationCoordinator.shared.navigate(to: .workflows)
                 ManagedAppWindowOpener.shared.open(id: "settings")
             },
-            openPremium: { PremiumSettingsWindowManager.shared.present(.access) },
+            openPremium: {},
             isAllowedByPolicy: { [managedPolicyService] in
                 ManagedAskHistoryPolicy.allowsAskHistory(managedPolicyService.current)
             },
@@ -202,9 +201,7 @@ final class ServiceContainer: ObservableObject {
         textInsertionService = TextInsertionService()
         let historyPreferences = HistorySyncPreferences()
         historySyncPreferences = historyPreferences
-        historyService = HistoryService(
-            historySyncPreferences: historyPreferences
-        )
+        historyService = HistoryService()
         usageStatisticsService = UsageStatisticsService()
         recentTranscriptionStore = RecentTranscriptionStore()
         textDiffService = TextDiffService()
@@ -245,7 +242,6 @@ final class ServiceContainer: ObservableObject {
         )
         promptProcessingService = PromptProcessingService()
         pluginManager = PluginManager()
-        apiKeySyncService = APIKeySyncService()
         pluginRegistryService = PluginRegistryService.debugRegistryBaseURL
             .map { PluginRegistryService(registryBaseURL: $0) } ?? PluginRegistryService()
         termPackRegistryService = TermPackRegistryService()
@@ -282,29 +278,14 @@ final class ServiceContainer: ObservableObject {
         speechFeedbackService = SpeechFeedbackService()
         errorLogService = ErrorLogService()
         licenseService = LicenseService()
+        LicenseService.shared = licenseService
         premiumAccountService = AppConstants.isRunningTests
             ? PremiumAccountService(
                 isSignedInOverride: false,
                 automaticallyRefresh: false
             )
             : PremiumAccountService()
-        #if !APPSTORE
-        // A commercial license is enough; an account needs to be signed in with Premium.
-        pluginRegistryService.premiumPluginDownloads = PluginRegistryService.PremiumPluginDownloads(
-            hasAccess: { [licenseService, premiumAccountService] in
-                licenseService.hasCommercialLicense
-                    || (premiumAccountService.isSignedIn && premiumAccountService.hasPremiumEntitlement)
-            },
-            authorizedRequest: { [licenseService, premiumAccountService] url in
-                if premiumAccountService.isSignedIn, premiumAccountService.hasPremiumEntitlement {
-                    return premiumAccountService.authorizedDownloadRequest(for: url)
-                }
-                // Read from the Keychain only here, when a download starts.
-                guard let proof = licenseService.commercialLicenseProofForAccountLink else { return nil }
-                return premiumAccountService.licenseDownloadRequest(for: url, proof: proof)
-            }
-        )
-        #endif
+        PremiumAccountService.shared = premiumAccountService
         #if APPSTORE
         appStorePremiumService = AppStorePremiumService(
             licenseService: licenseService,
@@ -748,8 +729,6 @@ final class ServiceContainer: ObservableObject {
         AudioRecorderViewModel._shared = audioRecorderViewModel
         WatchFolderViewModel._shared = watchFolderViewModel
 
-        // License
-        LicenseService.shared = licenseService
         SupporterDiscordService.shared = supporterDiscordService
 
         // Plugin system
@@ -757,10 +736,6 @@ final class ServiceContainer: ObservableObject {
         PluginManager.shared = pluginManager
         PluginRegistryService.shared = pluginRegistryService
         TermPackRegistryService.shared = termPackRegistryService
-        apiKeySyncService.pluginKeys = { [pluginManager] in pluginManager.syncablePluginKeys }
-        apiKeySyncService.reloadPlugins = { [pluginManager] pluginIds in
-            pluginManager.reloadCredentials(ofPluginIds: pluginIds)
-        }
 
         modelManagerService.observePluginManager()
         promptProcessingService.observePluginManager()
@@ -782,19 +757,11 @@ final class ServiceContainer: ObservableObject {
             // At launch these run after the plugins are loaded.
             modelManagerService.restoreProviderSelection()
             promptProcessingService.applyRecommendedLlmPairIfNeeded()
-            // At launch API key sync reads the policy right before plugins activate.
-            apiKeySyncService.applyManagedPolicy(snapshot)
         }
         launchAtLoginController.apply(
             snapshot,
             setupCompleted: UserDefaults.standard.bool(forKey: UserDefaultsKeys.setupWizardCompleted)
         )
-        #if !APPSTORE
-        let key = ManagedPolicyKeys.managedLicenseKey
-        if let previous, previous.enforced(key) != snapshot.enforced(key) {
-            Task { await licenseService.validateIfNeeded() }
-        }
-        #endif
     }
 
     /// Copies the Premium access into the store plugins read, and tells them when it changed.
@@ -858,9 +825,6 @@ final class ServiceContainer: ObservableObject {
         pluginManager.setWorkflowProvider { [weak self] in
             self?.workflowService.workflows.map(\.pluginWorkflowInfo) ?? []
         }
-        // Plugins read their API key while they activate; with API key sync on it comes from
-        // iCloud Keychain. Returns at once while sync is off.
-        await apiKeySyncService.prepareForPluginActivation(policy: managedPolicyService.current)
         // Before the scan, so plugins read the current access while they activate.
         publishPremiumAccessForPlugins()
         premiumAccessSubscription = premiumAccessReading.observeChanges { [weak self] _ in
@@ -871,7 +835,6 @@ final class ServiceContainer: ObservableObject {
         // Before the scan, so a plugin bundle cannot take an engine's identifier.
         pluginManager.registerModuleTranscriptionEngines(moduleRegistry.contributions.transcriptionEngines)
         pluginManager.scanAndLoadPlugins()
-        apiKeySyncService.pluginsDidLoad()
 
         // Activation hydrates credentials and custom profiles before selection can settle.
         // Reconciliation also requests passive restore from the final selected engine.
@@ -885,17 +848,8 @@ final class ServiceContainer: ObservableObject {
         // Validate LLM provider selection against loaded plugins
         promptProcessingService.validateSelectionAfterPluginLoad()
 
-        pluginRegistryService.checkForUpdatesInBackground()
-
         // Start memory service
         memoryService.startListening()
-
-        #if !APPSTORE
-        // Validate license if needed
-        await licenseService.validateIfNeeded()
-        await licenseService.validateSupporterIfNeeded()
-        await supporterDiscordService.refreshStatusIfNeeded()
-        #endif
 
         if ContactsDictionaryImportService.isUpdateAtLaunchEnabled() {
             Task(priority: .utility) { [contactsDictionaryImportService] in

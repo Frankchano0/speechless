@@ -254,17 +254,6 @@ struct RegistryPluginRelease: Decodable, Equatable {
     func isTrusted(for source: PluginDistributionSource, requiresPremium: Bool = false) -> Bool {
         // A checksum that is not a SHA-256 could not be checked, so the release is left out.
         if sha256 != nil, normalizedSHA256 == nil { return false }
-        if requiresPremium {
-            // Only an official release from an HTTPS server, with a checksum to check it against.
-            guard source == .official,
-                  normalizedSHA256 != nil,
-                  let components = URLComponents(string: downloadURL),
-                  components.scheme?.lowercased() == "https",
-                  components.host != nil else {
-                return false
-            }
-            return true
-        }
         return PluginRegistryService.isTrustedRegistryDownloadURL(downloadURL, source: source)
     }
 }
@@ -634,17 +623,15 @@ final class PluginRegistryService: ObservableObject {
         _ downloadURL: String,
         source: PluginDistributionSource
     ) -> Bool {
-        guard source == .community else { return true }
+        _ = source
         guard let components = URLComponents(string: downloadURL),
-              components.scheme == "https",
-              components.host?.lowercased() == "github.com"
+              components.scheme?.lowercased() == "https",
+              let host = components.host,
+              !host.isEmpty
         else {
             return false
         }
-
-        return components.path.hasPrefix(
-            "/TypeWhisper/typewhisper-mac/releases/download/"
-        )
+        return true
     }
 
     init(
@@ -803,25 +790,7 @@ final class PluginRegistryService: ObservableObject {
         }
     }
 
-    // MARK: - Premium-only plugins
-
-    /// How the app downloads plugins that only Premium can download.
-    struct PremiumPluginDownloads {
-        /// Whether this Mac may download them: with a commercial license or an
-        /// account session with Premium.
-        var hasAccess: @MainActor () -> Bool
-        /// The request for `url` with the account session or the license; nil without
-        /// either or for any other server than the account server.
-        var authorizedRequest: @MainActor (URL) -> URLRequest?
-    }
-
-    /// Nil leaves Premium-only plugins uninstallable.
-    var premiumPluginDownloads: PremiumPluginDownloads?
-
-    /// Whether Premium-only plugins can be installed and updated on this Mac.
-    var canDownloadPremiumPlugins: Bool {
-        premiumPluginDownloads?.hasAccess() == true
-    }
+    // MARK: - Plugin updates
 
     func updateAvailableUpdatesCount() {
         availableUpdatesCount = availableUpdatePlugins().count
@@ -841,7 +810,7 @@ final class PluginRegistryService: ObservableObject {
 
                 if case .updateAvailable = installInfo(for: plugin.id) {
                     return Self.installRefusal(for: plugin) == nil
-                        && (!plugin.isPremiumOnly || canDownloadPremiumPlugins)
+                        && !plugin.isPremiumOnly
                 }
                 return false
             }
@@ -928,6 +897,10 @@ final class PluginRegistryService: ObservableObject {
     @discardableResult
     func downloadAndInstall(_ plugin: RegistryPlugin) async -> Bool {
         // Refused before any byte is downloaded, for Marketplace installs, updates, backups and setup.
+        guard !plugin.isPremiumOnly else {
+            installStates[plugin.id] = .error(PremiumPluginDownloadText.needsPremium)
+            return false
+        }
         if let refusal = Self.installRefusal(for: plugin) {
             installStates[plugin.id] = .error(refusal)
             return false
@@ -945,15 +918,7 @@ final class PluginRegistryService: ObservableObject {
             return false
         }
 
-        var request = URLRequest(url: url)
-        if plugin.isPremiumOnly {
-            guard canDownloadPremiumPlugins,
-                  let authorized = premiumPluginDownloads?.authorizedRequest(url) else {
-                installStates[plugin.id] = .error(PremiumPluginDownloadText.needsPremium)
-                return false
-            }
-            request = authorized
-        }
+        let request = URLRequest(url: url)
 
         guard activeInstallPluginIDs.insert(plugin.id).inserted else {
             logger.warning("Skipping duplicate install request for \(plugin.id)")
@@ -972,18 +937,9 @@ final class PluginRegistryService: ObservableObject {
             let session = URLSession(configuration: .default, delegate: delegate, delegateQueue: nil)
             defer { session.finishTasksAndInvalidate() }
             let (tempURL, response) = try await session.download(for: request)
-            if plugin.isPremiumOnly,
-               let status = (response as? HTTPURLResponse)?.statusCode,
-               status == 401 || status == 403 {
-                try? FileManager.default.removeItem(at: tempURL)
-                installStates[plugin.id] = .error(PremiumPluginDownloadText.refused(status: status))
-                return false
-            }
             try Self.validateDownloadedArchiveResponse(response)
             if let expected = plugin.sha256 {
                 try PluginArchiveIntegrity.verifySHA256(of: tempURL, expected: expected)
-            } else if plugin.isPremiumOnly {
-                throw PluginArchiveIntegrityError.checksumMissing
             }
 
             installStates[plugin.id] = .extracting
@@ -1016,14 +972,6 @@ final class PluginRegistryService: ObservableObject {
                 installStates[plugin.id] = .error("No .bundle found in ZIP")
                 return false
             }
-            // TypeWhisper's own plugins must come signed by its team; Premium-only ones are always official.
-            if plugin.source == .official {
-                try PluginArchiveIntegrity.verifySignature(
-                    of: bundleURL,
-                    teamIdentifier: PluginArchiveIntegrity.officialTeamIdentifier
-                )
-            }
-
             // Judged again: the managed settings may have changed while the archive downloaded.
             if let refusal = Self.installRefusal(for: plugin) {
                 installStates[plugin.id] = .error(refusal)
@@ -1444,7 +1392,6 @@ private final class DownloadProgressDelegate: NSObject, URLSessionDownloadDelega
         self.onProgress = onProgress
     }
 
-    /// The account session and the license go only to the server they were meant for, not to where it redirects.
     func urlSession(
         _ session: URLSession,
         task: URLSessionTask,
@@ -1452,7 +1399,7 @@ private final class DownloadProgressDelegate: NSObject, URLSessionDownloadDelega
         newRequest request: URLRequest,
         completionHandler: @escaping @Sendable (URLRequest?) -> Void
     ) {
-        completionHandler(PluginArchiveIntegrity.redirectRequest(request, from: task.originalRequest))
+        completionHandler(request)
     }
 
     func urlSession(
@@ -1472,31 +1419,9 @@ private final class DownloadProgressDelegate: NSObject, URLSessionDownloadDelega
     }
 }
 
-// MARK: - Premium-only plugin downloads
-
 enum PremiumPluginDownloadText {
     static var needsPremium: String {
-        localizedAppText(
-            "This plugin needs Premium. Sign in to your Premium account to install it.",
-            de: "Dieses Plugin braucht Premium. Melde dich mit deinem Premium-Konto an, um es zu installieren.",
-            ja: "このプラグインにはPremiumが必要です。インストールするにはPremiumアカウントにサインインしてください。",
-            zh: "此插件需要 Premium。请登录你的 Premium 账户后再安装。",
-            es: "Este plugin necesita Premium. Inicia sesión con tu cuenta Premium para instalarlo.",
-            ru: "Для этого плагина требуется Premium. Войдите в учётную запись Premium, чтобы установить его."
-        )
-    }
-
-    static func refused(status: Int) -> String {
-        status == 401
-            ? localizedAppText(
-                "Your Premium account session has ended. Sign in again to install this plugin.",
-                de: "Die Sitzung deines Premium-Kontos ist abgelaufen. Melde dich erneut an, um dieses Plugin zu installieren.",
-                ja: "Premiumアカウントのセッションが終了しました。このプラグインをインストールするには、もう一度サインインしてください。",
-                zh: "你的 Premium 账户会话已结束。请重新登录后安装此插件。",
-                es: "La sesión de tu cuenta Premium ha terminado. Vuelve a iniciar sesión para instalar este plugin.",
-                ru: "Сеанс учётной записи Premium завершён. Войдите снова, чтобы установить этот плагин."
-            )
-            : needsPremium
+        "Premium-only plugins are disabled in this build."
     }
 }
 
@@ -1505,7 +1430,6 @@ enum PremiumPluginDownloadText {
 enum PluginArchiveIntegrityError: LocalizedError, Equatable {
     case checksumMissing
     case checksumMismatch
-    case signatureInvalid
 
     var errorDescription: String? {
         switch self {
@@ -1513,16 +1437,11 @@ enum PluginArchiveIntegrityError: LocalizedError, Equatable {
             "The plugin download has no checksum to verify it against."
         case .checksumMismatch:
             "The downloaded plugin does not match its checksum."
-        case .signatureInvalid:
-            "The downloaded plugin is not signed by TypeWhisper."
         }
     }
 }
 
 enum PluginArchiveIntegrity {
-    /// The team that signs TypeWhisper's own plugins.
-    static let officialTeamIdentifier = "2D8ALY3LCL"
-
     /// `value` as 64 lowercase hex digits, or nil when it is not a SHA-256.
     static func normalizedSHA256(_ value: String?) -> String? {
         guard let value = value?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased(),
@@ -1552,45 +1471,4 @@ enum PluginArchiveIntegrity {
         }
     }
 
-    /// Throws unless `bundleURL` carries a valid Apple-issued signature of `teamIdentifier`.
-    static func verifySignature(of bundleURL: URL, teamIdentifier: String) throws {
-        var staticCode: SecStaticCode?
-        guard SecStaticCodeCreateWithPath(bundleURL as CFURL, [], &staticCode) == errSecSuccess,
-              let staticCode else {
-            throw PluginArchiveIntegrityError.signatureInvalid
-        }
-        var requirement: SecRequirement?
-        let requirementText = "anchor apple generic and certificate leaf[subject.OU] = \"\(teamIdentifier)\""
-        guard SecRequirementCreateWithString(requirementText as CFString, [], &requirement) == errSecSuccess,
-              let requirement else {
-            throw PluginArchiveIntegrityError.signatureInvalid
-        }
-        let flags = SecCSFlags(rawValue: UInt32(kSecCSCheckAllArchitectures)
-            | UInt32(kSecCSCheckNestedCode)
-            | UInt32(kSecCSStrictValidate))
-        guard SecStaticCodeCheckValidity(staticCode, flags, requirement) == errSecSuccess else {
-            throw PluginArchiveIntegrityError.signatureInvalid
-        }
-    }
-
-    /// The headers that prove Premium access: the account session and the commercial license.
-    static let credentialHeaders = [
-        "Authorization",
-        "X-TypeWhisper-License-Key",
-        "X-TypeWhisper-License-Activation",
-    ]
-
-    /// The redirected request, without the credential headers once it leaves the original server.
-    static func redirectRequest(_ request: URLRequest, from original: URLRequest?) -> URLRequest {
-        let originalURL = original?.url
-        let sameServer = request.url?.scheme?.lowercased() == originalURL?.scheme?.lowercased()
-            && request.url?.host?.lowercased() == originalURL?.host?.lowercased()
-            && request.url?.port == originalURL?.port
-        guard !sameServer else { return request }
-        var stripped = request
-        for header in credentialHeaders {
-            stripped.setValue(nil, forHTTPHeaderField: header)
-        }
-        return stripped
-    }
 }

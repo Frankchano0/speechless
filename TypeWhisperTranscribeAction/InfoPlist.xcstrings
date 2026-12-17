@@ -8,37 +8,37 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mit TypeWhisper transkribieren"
+            "value": "Mit Speechless transkribieren"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Transcribe with TypeWhisper"
+            "value": "Transcribe with Speechless"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Transcribir con TypeWhisper"
+            "value": "Transcribir con Speechless"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "TypeWhisperで文字起こし"
+            "value": "Speechlessで文字起こし"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "使用 TypeWhisper 转录"
+            "value": "使用 Speechless 转录"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Расшифровать с помощью TypeWhisper"
+            "value": "Расшифровать с помощью Speechless"
           }
         }
       }
@@ -50,37 +50,37 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mit TypeWhisper transkribieren"
+            "value": "Mit Speechless transkribieren"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Transcribe with TypeWhisper"
+            "value": "Transcribe with Speechless"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Transcribir con TypeWhisper"
+            "value": "Transcribir con Speechless"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "TypeWhisperで文字起こし"
+            "value": "Speechlessで文字起こし"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "使用 TypeWhisper 转录"
+            "value": "使用 Speechless 转录"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Расшифровать с помощью TypeWhisper"
+            "value": "Расшифровать с помощью Speechless"
           }
         }
       }

@@ -48,9 +48,6 @@ struct ModuleRecordActionButton: View {
 /// official builds include, without naming them.
 struct PremiumModulesMissingNote: View {
     var body: some View {
-        Label(String(localized: "premium.hub.modulesMissing"), systemImage: "info.circle")
-            .font(.caption)
-            .foregroundStyle(.secondary)
-            .accessibilityIdentifier("premium.modulesMissing")
+        EmptyView()
     }
 }

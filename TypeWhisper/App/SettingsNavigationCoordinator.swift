@@ -36,26 +36,11 @@ final class SettingsNavigationCoordinator: ObservableObject {
     @Published var historyPart: HistorySettingsPart = .history
     @Published var dictionaryPart: DictionarySettingsPart = .dictionary
 
-    /// Opens the Settings page where a Premium feature lives.
+    /// Commercial destinations are no-ops in Speechless.
     func navigate(to destination: PremiumSettingsDestination) {
         switch destination {
-        case .access:
-            navigate(to: .premium)
-        case .calendarMeeting:
-            recorderPart = .meetings
-            navigate(to: .recorder)
-        case .correctionLearning:
-            dictionaryPart = .learning
-            navigate(to: .dictionary)
-        case .cloudSync:
-            historyPart = .sync
-            navigate(to: .history)
-        case .speakerWorkspace:
-            navigate(to: .speakers)
-        case .pairedDevices:
-            // Paired devices have no other Settings page, so their Premium
-            // window is where the settings live.
-            PremiumSettingsWindowManager.shared.present(.pairedDevices)
+        case .access, .calendarMeeting, .correctionLearning, .cloudSync, .speakerWorkspace, .pairedDevices:
+            break
         }
     }
 
@@ -64,11 +49,6 @@ final class SettingsNavigationCoordinator: ObservableObject {
     }
 
     func navigateToLicense(target: LicenseSettingsNavigationTarget) {
-        #if APPSTORE
-        // Premium is bought on the Premium page; there is no license page.
-        navigate(to: .premium)
-        #else
-        navigate(to: .license, licenseTarget: target)
-        #endif
+        _ = target
     }
 }

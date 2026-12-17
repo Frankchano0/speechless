@@ -53,8 +53,8 @@ async function load() {
   const settings = await getSettings();
   tokenInput.value = settings.token;
   portInput.value = String(settings.port);
-  // Safari gets the connection from TypeWhisper and lists shortcuts in its own settings,
-  // also while TypeWhisper is not running.
+  // Safari gets the connection from Speechless and lists shortcuts in its own settings,
+  // also while Speechless is not running.
   document.getElementById("connection").hidden = settings.fromApp;
   document.getElementById("editShortcut").hidden = hasAppMessaging();
   reportContextInput.checked = settings.reportContext;

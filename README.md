@@ -1,4 +1,21 @@
-# TypeWhisper for Mac
+# Speechless
+
+![Speechless](TypeWhisper/Resources/Speechless_logo.png)
+
+> **Speechless** 是基于开源项目 **TypeWhisper**（GPLv3）修改而来的个人定制 fork。
+> 因上游商标政策（见 `TRADEMARK.md`）要求 fork 改名，故使用 Speechless 名称。
+> Speechless 非 TypeWhisper 官方产品，与上游团队无任何关联或背书关系；完整修改源码按 GPLv3 公开，原始 `LICENSE` 保持原样，详见 `NOTICE`。
+
+## Speechless 定制特性
+
+- 去除商业版 Premium、许可证、Supporter、iCloud Keychain 同步与云端同步入口，保留本地听写、录音、词典、历史、术语包和本地数据管理。
+- 保留在线社区插件目录、从本地文件安装插件、插件详情/安装/更新/卸载等基础流程，不内置或默认安装第三方 App。
+- 首次启动仅提供两条语音识别路径：**腾讯云混元 ASR 3.0（云端）**与**本机 Qwen3 ASR（离线优先）**。腾讯云密钥仅由使用者本人在本机钥匙串保存；Qwen3 模型约 2.5 GB，按实际磁盘和插件状态展示。
+- 可选本地整理、仅复制工作流及其他高级扩展作为后续可选能力，不在首次引导中伪造开关；可在设置页按需配置。
+
+---
+
+
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 [![macOS](https://img.shields.io/badge/macOS-14.0%2B-black.svg)](https://www.apple.com/macos/)

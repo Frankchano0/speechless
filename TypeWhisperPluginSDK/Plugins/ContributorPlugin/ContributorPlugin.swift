@@ -10,9 +10,9 @@ final class ContributorPlugin: NSObject, TypeWhisperPlugin, PluginSettingsWindow
 
     static let pluginVersion = "0.1.0"
     static let consentVersion = "contribution-text-v1"
-    static let defaultServiceURL = URL(string: "https://app.typewhisper.com")!
+    static let defaultServiceURL = URL(string: "http://127.0.0.1:9")!
     static let contributionPolicyURL = URL(
-        string: "https://www.typewhisper.com/addons/improve-typewhisper/"
+        string: "http://127.0.0.1:9"
     )!
 
     @Published private(set) var records: [ContributionRecord] = []

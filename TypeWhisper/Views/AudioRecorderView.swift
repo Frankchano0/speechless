@@ -5,7 +5,6 @@ struct AudioRecorderView: View {
     @ObservedObject var viewModel: AudioRecorderViewModel
     @ObservedObject private var pluginManager = PluginManager.shared
     @ObservedObject private var modelManager = ServiceContainer.shared.modelManagerService
-    @ObservedObject private var settingsNavigation = SettingsNavigationCoordinator.shared
 
     private var isEditingLocked: Bool {
         viewModel.state != .idle
@@ -33,23 +32,6 @@ struct AudioRecorderView: View {
         VStack(spacing: 0) {
             SettingsPageHeader(String(localized: "settings.tab.recorder"))
             Divider()
-
-            if settingsNavigation.recorderPart == .meetings {
-                SettingsPremiumPart(
-                    backTitle: String(localized: "settings.tab.recorder"),
-                    onBack: { settingsNavigation.recorderPart = .recorder }
-                ) {
-                    PremiumCalendarMeetingSettingsWindow(
-                        licenseService: .shared,
-                        premiumAccount: ServiceContainer.shared.premiumAccountService,
-                        controllerFactory: { ServiceContainer.shared.calendarMeetingAutomationController },
-                        onManageAccess: { PremiumSettingsWindowManager.shared.present(.access) }
-                    )
-                }
-            } else {
-            PremiumActiveFeatureOverview.link(to: .calendarMeeting)
-                .padding(.horizontal, SettingsLayoutMetrics.pagePadding)
-                .padding(.top, SettingsLayoutMetrics.pagePadding)
 
             Form {
             // Recording Controls
@@ -296,11 +278,6 @@ struct AudioRecorderView: View {
                         .foregroundStyle(.secondary)
                 }
 
-                SpeakerDetectionToggle(
-                    isOn: $viewModel.detectSpeakers,
-                    isDisabled: isEditingLocked || !viewModel.transcriptionEnabled
-                )
-
                 Toggle(String(localized: "recorder.showLiveTranscriptWhileRecording"), isOn: $viewModel.livePreviewEnabled)
                     .disabled(isEditingLocked || !viewModel.transcriptionEnabled)
 
@@ -379,11 +356,8 @@ struct AudioRecorderView: View {
             .formStyle(.grouped)
             .padding(.horizontal, SettingsLayoutMetrics.pagePadding)
             .padding(.bottom, SettingsLayoutMetrics.pagePadding)
-            }
         }
         .frame(minWidth: 500, minHeight: 400)
-        // Coming back to the page later starts on the page itself.
-        .onDisappear { settingsNavigation.recorderPart = .recorder }
         .onAppear {
             viewModel.loadRecordingsIfNeeded()
         }
@@ -604,7 +578,6 @@ private struct RecordingRow: View {
     @State private var showTranscript = false
     @State private var showRetranscriptionConfirmation = false
     @State private var showDeletionConfirmation = false
-    @State private var showsMeetingPicker = false
 
     /// The transcript is being made, or waits in the queue.
     private var transcriptionStatus: AudioRecorderViewModel.PendingTranscription.Status? {
@@ -763,37 +736,6 @@ private struct RecordingRow: View {
                         ))
                     }
 
-                    if offersMeetingChoice {
-                        Button {
-                            showsMeetingPicker = true
-                        } label: {
-                            Image(systemName: item.calendarEvent == nil ? "calendar.badge.plus" : "calendar.badge.checkmark")
-                        }
-                        .buttonStyle(.borderless)
-                        .help(meetingActionTitle)
-                        .disabled(!viewModel.canChangeMeeting(of: item))
-                        .accessibilityLabel(item.calendarEvent == nil
-                            ? localizedAppText(
-                                "Choose meeting of \(item.fileName)",
-                                de: "Meeting von \(item.fileName) auswählen",
-                                ja: "\(item.fileName)の会議を選択",
-                                zh: "选择\(item.fileName)的会议",
-                                es: "Elegir la reunión de \(item.fileName)",
-                                ru: "Выбрать встречу для «\(item.fileName)»"
-                            )
-                            : localizedAppText(
-                                "Change meeting of \(item.fileName)",
-                                de: "Meeting von \(item.fileName) ändern",
-                                ja: "\(item.fileName)の会議を変更",
-                                zh: "更改\(item.fileName)的会议",
-                                es: "Cambiar la reunión de \(item.fileName)",
-                                ru: "Изменить встречу для «\(item.fileName)»"
-                            ))
-                        .popover(isPresented: $showsMeetingPicker, arrowEdge: .bottom) {
-                            meetingPicker
-                        }
-                    }
-
                     Button {
                         viewModel.revealInFinder(item)
                     } label: {
@@ -879,19 +821,6 @@ private struct RecordingRow: View {
                 viewModel.revealInFinder(item)
             }
             .disabled(viewModel.isRetranscribing(item))
-            if offersMeetingChoice {
-                Divider()
-                Button(meetingActionTitle + "…") {
-                    showsMeetingPicker = true
-                }
-                .disabled(!viewModel.canChangeMeeting(of: item))
-                if item.calendarEvent != nil {
-                    Button(recordingMeetingRemoveTitle) {
-                        _ = viewModel.setMeeting(nil, for: item)
-                    }
-                    .disabled(!viewModel.canChangeMeeting(of: item))
-                }
-            }
             Divider()
             Button(String(localized: "recorder.delete"), role: .destructive) {
                 showDeletionConfirmation = true
@@ -927,46 +856,6 @@ private struct RecordingRow: View {
         } message: {
             Text(String(localized: "recorder.deleteConfirmation.message"))
         }
-    }
-
-    /// Calendar recordings with Premium; a linked meeting can always be removed.
-    private var offersMeetingChoice: Bool {
-        item.calendarEvent != nil || ServiceContainer.shared.calendarMeetingAutomationController.hasPremiumAccess
-    }
-
-    private var meetingActionTitle: String {
-        item.calendarEvent == nil
-            ? localizedAppText(
-                "Choose Meeting",
-                de: "Meeting auswählen",
-                ja: "会議を選択",
-                zh: "选择会议",
-                es: "Elegir reunión",
-                ru: "Выбрать встречу"
-            )
-            : localizedAppText(
-                "Change Meeting",
-                de: "Meeting ändern",
-                ja: "会議を変更",
-                zh: "更改会议",
-                es: "Cambiar reunión",
-                ru: "Изменить встречу"
-            )
-    }
-
-    private var meetingPicker: some View {
-        let controller = ServiceContainer.shared.calendarMeetingAutomationController
-        let recording = DateInterval(start: item.startedAt, duration: max(0, item.duration))
-        return RecordingMeetingPicker(
-            current: item.calendarEvent,
-            recording: recording,
-            load: { await controller.meetingCandidates(forRecordingFrom: recording.start, duration: recording.duration) },
-            requestAccess: { await controller.requestCalendarAccessForRecordings() },
-            openCalendarSettings: { controller.openCalendarPrivacySettings() },
-            choose: { viewModel.setMeeting($0, for: item) },
-            // `dismiss` does not close a popover on macOS; its presenting state does.
-            close: { showsMeetingPicker = false }
-        )
     }
 
     private var transcriptionActionTitle: String {

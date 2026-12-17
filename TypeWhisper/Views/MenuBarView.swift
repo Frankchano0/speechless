@@ -27,7 +27,6 @@ private final class MenuBarState: ObservableObject {
     @Published var undoLastDictationMenuShortcut: HotkeyService.MenuShortcutDescriptor?
     @Published var restoreRawTranscriptMenuShortcut: HotkeyService.MenuShortcutDescriptor?
     @Published var correctLastDictationMenuShortcut: HotkeyService.MenuShortcutDescriptor?
-    @Published var askHistoryMenuShortcut: HotkeyService.MenuShortcutDescriptor?
     /// The first shortcut of each module hotkey action a menu entry names, by action.
     @Published var moduleMenuShortcuts: [String: HotkeyService.MenuShortcutDescriptor] = [:]
     /// Configured dictation shortcuts with their mode, empty when none is set.
@@ -66,7 +65,6 @@ private final class MenuBarState: ObservableObject {
         self.undoLastDictationMenuShortcut = DictationSettingsHandler.loadMenuShortcutDescriptor(for: .undoLastDictation)
         self.restoreRawTranscriptMenuShortcut = DictationSettingsHandler.loadMenuShortcutDescriptor(for: .restoreRawTranscript)
         self.correctLastDictationMenuShortcut = DictationSettingsHandler.loadMenuShortcutDescriptor(for: .correctLastDictation)
-        self.askHistoryMenuShortcut = DictationSettingsHandler.loadMenuShortcutDescriptor(for: .askHistory)
         self.dictationShortcuts = MenuBarStatusFormatting.dictationShortcuts()
         self.needsEngineSetup = modelManager.activeModelName == nil
         self.lastDictationError = dictation.lastDictationError
@@ -262,7 +260,6 @@ private final class MenuBarState: ObservableObject {
         undoLastDictationMenuShortcut = DictationSettingsHandler.loadMenuShortcutDescriptor(for: .undoLastDictation)
         restoreRawTranscriptMenuShortcut = DictationSettingsHandler.loadMenuShortcutDescriptor(for: .restoreRawTranscript)
         correctLastDictationMenuShortcut = DictationSettingsHandler.loadMenuShortcutDescriptor(for: .correctLastDictation)
-        askHistoryMenuShortcut = DictationSettingsHandler.loadMenuShortcutDescriptor(for: .askHistory)
         dictationShortcuts = MenuBarStatusFormatting.dictationShortcuts()
     }
 
@@ -328,7 +325,6 @@ enum MenuBarStatusFormatting {
 enum MenuBarMenuItem: Hashable {
     case settings
     case history
-    case askHistory
     /// A module's entry, by its identifier.
     case module(String)
     case errorLog
@@ -347,7 +343,6 @@ enum MenuBarMenuItem: Hashable {
     case correctLastDictation
     case undoLastDictation
     case restoreRawTranscript
-    case checkForUpdates
 }
 
 enum MenuBarMenuSection: String, CaseIterable, Hashable {
@@ -375,7 +370,7 @@ enum MenuBarMenuSection: String, CaseIterable, Hashable {
     func items(hasRecoverableRecording: Bool, moduleItemIDs: [String] = []) -> [MenuBarMenuItem] {
         switch self {
         case .general:
-            [.settings, .history, .askHistory] + moduleItemIDs.map(MenuBarMenuItem.module) + [.errorLog]
+            [.settings, .history] + moduleItemIDs.map(MenuBarMenuItem.module) + [.errorLog]
         case .transcription:
             hasRecoverableRecording
                 ? [.toggleDictationHotkeysPause, .transcribeFile, .recoverLastRecording, .lastTranscription,
@@ -524,10 +519,6 @@ struct MenuBarView: View {
 
             Divider()
 
-            #if !APPSTORE
-            menuItem(for: .checkForUpdates)
-            #endif
-
             Button(String(localized: "Quit")) {
                 NSApplication.shared.terminate(nil)
             }
@@ -560,17 +551,6 @@ struct MenuBarView: View {
             } label: {
                 Label(String(localized: "History"), systemImage: "clock.arrow.circlepath")
             }
-
-        case .askHistory:
-            Button {
-                // A key NSPanel cannot open while the menu still tracks.
-                MenuBarActionDispatcher.performAfterMenuDismissal {
-                    ServiceContainer.shared.askHistoryPanelController.show()
-                }
-            } label: {
-                Label(String(localized: "askHistory.menu"), systemImage: "text.magnifyingglass")
-            }
-            .keyboardShortcut(keyboardShortcut(from: status.askHistoryMenuShortcut))
 
         case .module(let id):
             if let moduleItem = ServiceContainer.shared.moduleRegistry.contributions.menuItems.first(where: { $0.id == id }) {
@@ -719,11 +699,6 @@ struct MenuBarView: View {
         case .restoreRawTranscript:
             restoreRawTranscriptButton
 
-        case .checkForUpdates:
-            Button(String(localized: "Check for Updates...")) {
-                UpdateChecker.shared?.checkForUpdates()
-            }
-            .disabled(UpdateChecker.shared?.canCheckForUpdates() != true)
         }
     }
 

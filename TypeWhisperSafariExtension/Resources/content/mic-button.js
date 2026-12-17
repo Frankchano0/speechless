@@ -1,5 +1,5 @@
 // Shows a microphone button in the focused text field. Clicking it starts or
-// stops a TypeWhisper dictation; TypeWhisper inserts the text into the field.
+// stops a Speechless dictation; Speechless inserts the text into the field.
 
 (() => {
   if (window.__typewhisperMicButton) return;
@@ -147,7 +147,7 @@
   window.addEventListener("scroll", place, { capture: true, passive: true });
   window.addEventListener("resize", place, { passive: true });
 
-  // Keeps the caret in the field: TypeWhisper inserts at the focused element.
+  // Keeps the caret in the field: Speechless inserts at the focused element.
   button.addEventListener("mousedown", (event) => event.preventDefault());
 
   button.addEventListener("click", async (event) => {

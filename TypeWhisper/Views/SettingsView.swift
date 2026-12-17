@@ -53,7 +53,6 @@ struct SettingsView: View {
         case "recovery": return .dictationRecovery
         case "hotkeys": return .hotkeys
         case "file-transcription", "file-transcription-queue": return .fileTranscription
-        case "speakers": return .speakers
         case "recorder", "recorder-queue", "recorder-folders", "recorder-folder-unavailable", "recorder-meetings":
             return .recorder
         case "history": return .history
@@ -63,11 +62,9 @@ struct SettingsView: View {
             return .dictionary
         case "snippets": return .snippets
         case "workflows": return .workflows
-        case "premium": return .premium
         // "plugins" moves on to the first installed plugin once the plugins are loaded.
         case "plugins", "integrations-available", "integrations-local": return .integrations
         case "advanced": return .advanced
-        case "license": return .license
         case "about": return .about
         default: return .home
         }
@@ -93,8 +90,7 @@ struct SettingsView: View {
                 badge: nil
             ),
             SettingsDestination(tab: .fileTranscription, title: String(localized: "File Transcription"), systemImage: "doc.text", badge: nil),
-            SettingsDestination(tab: .speakers, title: String(localized: "speakers.page.title"), systemImage: "person.wave.2", badge: nil),
-            SettingsDestination(tab: .history, title: String(localized: "History & Sync"), systemImage: "clock.arrow.circlepath", badge: nil),
+            SettingsDestination(tab: .history, title: localizedAppText("History", de: "Verlauf", zh: "历史记录"), systemImage: "clock.arrow.circlepath", badge: nil),
             SettingsDestination(
                 tab: .statistics,
                 title: String(localized: "Statistics"),
@@ -110,19 +106,12 @@ struct SettingsView: View {
                 badge: nil
             ),
             SettingsDestination(
-                tab: .premium,
-                title: localizedAppText("Premium", de: "Premium"),
-                systemImage: "sparkles",
-                badge: nil
-            ),
-            SettingsDestination(
                 tab: .integrations,
                 title: localizedAppText("Discover plugins", de: "Plugins entdecken"),
                 systemImage: "puzzlepiece.extension",
                 badge: registryService.availableUpdatesCount > 0 ? registryService.availableUpdatesCount : nil
             ),
             SettingsDestination(tab: .advanced, title: String(localized: "Advanced"), systemImage: "gearshape.2", badge: nil),
-            SettingsDestination(tab: .license, title: String(localized: "License"), systemImage: "key", badge: nil),
             SettingsDestination(tab: .about, title: String(localized: "About"), systemImage: "info.circle", badge: nil)
         ].compactMap { $0 }
 
@@ -138,7 +127,7 @@ struct SettingsView: View {
         }
 
         let installedPluginDestinations = pluginManager.loadedPlugins
-            // Speaker detection is managed on the Speakers page, not as a plugin.
+            // Speaker detection is not part of Speechless.
             .filter { $0.id != SpeakerTranscriptCoordinator.bundledPluginID }
             .sorted { lhs, rhs in
                 // Disabled plugins sink below the ones in use.
@@ -239,7 +228,12 @@ struct SettingsView: View {
     }
 
     static func availableTab(_ tab: SettingsTab) -> SettingsTab {
-        tab
+        switch tab {
+        case .premium, .license, .speakers:
+            return .home
+        default:
+            return tab
+        }
     }
 
     private func selectScreenshotPluginPageIfNeeded() {
@@ -299,8 +293,6 @@ struct SettingsView: View {
             DictationRecoveryView()
         case .fileTranscription:
             FileTranscriptionView()
-        case .speakers:
-            SpeakersView()
         case .history:
             HistorySettingsView()
         case .statistics:
@@ -315,18 +307,12 @@ struct SettingsView: View {
             WorkflowsSettingsView()
         case .prompts:
             WorkflowsSettingsView()
-        case .premium:
-            PremiumSettingsView()
+        case .speakers, .premium, .license:
+            EmptyView()
         case .integrations:
             PluginSettingsView()
         case .advanced:
             AdvancedSettingsView()
-        case .license:
-            #if APPSTORE
-            PremiumSettingsView()
-            #else
-            LicenseSettingsView()
-            #endif
         case .about:
             AboutSettingsView()
         case .installedPlugin(let pluginId):
@@ -669,8 +655,7 @@ private func settingsDestinationSections(_ destinations: [SettingsDestination]) 
     coreDestinations.append(contentsOf: [
         settingsDestination(destinations, .hotkeys),
         settingsDestination(destinations, .fileTranscription),
-        settingsDestination(destinations, .recorder),
-        settingsDestination(destinations, .speakers)
+        settingsDestination(destinations, .recorder)
     ])
 
     let workspaceDestinations = [
@@ -678,8 +663,7 @@ private func settingsDestinationSections(_ destinations: [SettingsDestination]) 
         settingsDestination(destinations, .statistics),
         settingsDestination(destinations, .dictionary),
         settingsDestination(destinations, .snippets),
-        settingsDestination(destinations, .workflows),
-        settingsDestination(destinations, .premium)
+        settingsDestination(destinations, .workflows)
     ]
 
     let pluginDestinations = destinations.filter {
@@ -691,19 +675,10 @@ private func settingsDestinationSections(_ destinations: [SettingsDestination]) 
 
     let integrationDestinations = [settingsDestination(destinations, .integrations)] + pluginDestinations
 
-    #if APPSTORE
-    // Premium is bought on the Premium page, so there is no License page.
     let systemDestinations = [
         settingsDestination(destinations, .advanced),
         settingsDestination(destinations, .about)
     ]
-    #else
-    let systemDestinations = [
-        settingsDestination(destinations, .advanced),
-        settingsDestination(destinations, .license),
-        settingsDestination(destinations, .about)
-    ]
-    #endif
 
     return [
         SettingsDestinationSection(

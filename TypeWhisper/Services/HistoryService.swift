@@ -201,7 +201,6 @@ final class HistoryService: ObservableObject {
     private let modelContainer: ModelContainer
     private let modelContext: ModelContext
     private let eventEmitter: @MainActor (TypeWhisperEvent) -> Void
-    private let historySyncPreferences: HistorySyncPreferences?
     private let speakerNameWriter: @MainActor (ModelContext) throws -> Void
     private let versionWriter: @MainActor (ModelContext) throws -> Void
 
@@ -238,8 +237,8 @@ final class HistoryService: ObservableObject {
         versionWriter: @escaping @MainActor (ModelContext) throws -> Void = { try $0.save() }
     ) {
         let storeDir = appSupportDirectory
+        _ = historySyncPreferences
         self.eventEmitter = eventEmitter
-        self.historySyncPreferences = historySyncPreferences
         self.speakerNameWriter = speakerNameWriter
         self.versionWriter = versionWriter
 
@@ -468,12 +467,10 @@ final class HistoryService: ObservableObject {
         record.llmUsage = llmUsage
         record.dictationStopToTranscriptSeconds = dictationTiming?.stopToTranscriptSeconds
         record.dictationWorkflowSeconds = dictationTiming?.workflowSeconds
-        record.originDeviceID = historySyncPreferences?.deviceID ?? ""
+        record.originDeviceID = ""
         record.originPlatformRaw = "macOS"
         record.source = .mac
-        record.historySyncAudioEligible = historySyncPreferences?.isEnabled == true
-            && historySyncPreferences?.isAudioEnabled == true
-            && audioFileName != nil
+        record.historySyncAudioEligible = false
         modelContext.insert(record)
         save()
         refreshRecentRecords()
@@ -537,7 +534,7 @@ final class HistoryService: ObservableObject {
             modelUsed: modelUsed,
             audioFileName: audioFileName
         )
-        record.originDeviceID = historySyncPreferences?.deviceID ?? ""
+        record.originDeviceID = ""
         record.originPlatformRaw = "macOS"
         record.source = source
         // History audio sync carries WAV only; speaker audio follows with speaker sync.
@@ -790,7 +787,7 @@ final class HistoryService: ObservableObject {
             engineUsed: transcript.engineUsed.isEmpty ? "unknown" : transcript.engineUsed,
             modelUsed: transcript.modelUsed
         )
-        record.originDeviceID = historySyncPreferences?.deviceID ?? ""
+        record.originDeviceID = ""
         record.originPlatformRaw = "macOS"
         record.source = .recorder
         // The audio stays in the Recorder's folder.
@@ -980,7 +977,6 @@ final class HistoryService: ObservableObject {
 
     func deleteRecord(_ record: TranscriptionRecord) {
         let id = record.id
-        historySyncPreferences?.recordExplicitDeletion(id)
         deleteAudioFile(for: record)
         modelContext.delete(record)
         save()
@@ -990,7 +986,6 @@ final class HistoryService: ObservableObject {
 
     func deleteRecords(_ records: [TranscriptionRecord]) {
         let ids = records.map(\.id)
-        historySyncPreferences?.recordExplicitDeletions(ids)
         for record in records {
             deleteAudioFile(for: record)
             modelContext.delete(record)
@@ -1006,8 +1001,6 @@ final class HistoryService: ObservableObject {
         clearGeneration += 1
         do {
             let allRecords = try modelContext.fetch(FetchDescriptor<TranscriptionRecord>())
-            let ids = allRecords.map(\.id)
-            historySyncPreferences?.recordExplicitDeletions(ids)
             for record in allRecords {
                 deleteAudioFile(for: record)
                 modelContext.delete(record)
@@ -1315,10 +1308,7 @@ final class HistoryService: ObservableObject {
     /// Whether a record was made on this Mac. Records synced from another Mac also have the
     /// Mac source but carry that Mac's device ID; records without a device ID are local.
     func isFromThisMac(_ record: TranscriptionRecord) -> Bool {
-        guard let deviceID = historySyncPreferences?.deviceID else {
-            return record.originDeviceID.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-        }
-        return HistoryPostFilter.matchesDevice(record, deviceID: deviceID, includeLegacyMac: true)
+        record.originDeviceID.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
 
     func record(withID id: UUID) -> TranscriptionRecord? {
@@ -1425,7 +1415,6 @@ final class HistoryService: ObservableObject {
         }
         guard !old.isEmpty else { return }
         let ids = old.map(\.id)
-        historySyncPreferences?.recordRetentionPrunes(ids)
         for record in old {
             deleteAudioFile(for: record)
             modelContext.delete(record)
@@ -1452,7 +1441,6 @@ final class HistoryService: ObservableObject {
         reopenInbox([record])
     }
 
-    /// Reopens every completed inbox record with a single save and a single `recentRecords` publish.
     func reopenInbox(_ records: [TranscriptionRecord]) {
         updateInbox(records, from: .completed) { record, _ in
             record.inboxState = .open
@@ -1476,429 +1464,17 @@ final class HistoryService: ObservableObject {
         refreshRecentRecords()
     }
 
-    func userDataSyncHistoryRecords() -> [UserDataSyncHistoryRecord] {
-        guard historySyncPreferences?.isEnabled == true else { return [] }
-        return allRecords().compactMap { record in
-            guard historySyncPreferences?.isSuppressed(record.id) != true,
-                  historySyncPreferences?.explicitDeletions[
-                    record.id.uuidString.lowercased()
-                  ] == nil else {
-                return nil
-            }
-            let content = UserDataSyncHistoryContentV1(
-                recordID: record.id,
-                createdAt: record.timestamp,
-                updatedAt: synchronizedTimestamp(record.contentUpdatedAt, fallback: record.timestamp),
-                originDeviceID: record.originDeviceID.isEmpty
-                    ? (historySyncPreferences?.deviceID ?? "")
-                    : record.originDeviceID,
-                originPlatform: record.originPlatformRaw,
-                source: record.sourceRaw,
-                processingState: record.processingStateRaw,
-                rawTranscript: record.rawText,
-                finalText: record.finalText,
-                renderedDocument: record.renderedDocument,
-                structuredDocument: record.synchronizedStructuredDocument,
-                appDisplayName: record.appName,
-                durationSeconds: record.durationSeconds,
-                detectedLanguage: record.language,
-                engineDisplayName: record.engineUsed,
-                modelDisplayName: record.modelUsed,
-                processingFailureCategory: record.processingFailureCategory,
-                processingFailureMessage: record.processingFailureMessage,
-                alignmentResetAt: record.transcriptionAlignmentResetAt,
-                // Also an explicitly empty usage, so a text made without an LLM
-                // replaces older usage on other devices.
-                llmUsage: HistoryLLMUsage.decode(record.llmUsageData)
-            )
-            let inbox = UserDataSyncHistoryInboxV1(
-                recordID: record.id,
-                updatedAt: synchronizedTimestamp(record.inboxUpdatedAt, fallback: record.timestamp),
-                state: record.inboxStateRaw,
-                kind: record.inboxKindRaw,
-                completionPolicy: UserDataSyncHistoryCompletionPolicy(
-                    rawValue: record.inboxCompletionPolicyRaw
-                ) ?? .explicit,
-                completedAt: record.inboxCompletedAt,
-                safeAction: record.inboxSafeActionData.flatMap {
-                    try? JSONDecoder().decode(
-                        UserDataSyncHistorySafeActionV1.self,
-                        from: $0
-                    )
-                }
-            )
-            let transcript = synchronizedSpeakerTranscript(for: record)
-            return UserDataSyncHistoryRecord(
-                content: content,
-                inbox: inbox,
-                audio: synchronizedAudioDescriptor(for: record),
-                transcript: transcript,
-                speakers: transcript.flatMap { synchronizedSpeakerNames(for: record, transcript: $0) },
-                localAudioFileURL: record.historySyncAudioEligible
-                    ? audioFileURL(for: record)
-                    : nil,
-                audioEligible: record.historySyncAudioEligible
-            )
-        }
-    }
+    func userDataSyncHistoryRecords() -> [UserDataSyncHistoryRecord] { [] }
+    func userDataSyncHistoryDeletions() -> [UserDataSyncHistoryDeletion] { [] }
+    func applyUserDataSyncMutations(_ mutations: [UserDataSyncMutation]) throws {}
+    func installSynchronizedAudio(recordID: UUID, sourceURL: URL) throws {}
+    func recordsWithSynchronizedAudio() throws -> [TranscriptionRecord] { [] }
+    func synchronizedAudioDescriptor(for record: TranscriptionRecord) -> UserDataSyncHistoryAudioV1? { nil }
 
-    /// The speaker transcript as a sync component, once it is finished and
-    /// has changed on some device.
-    private func synchronizedSpeakerTranscript(for record: TranscriptionRecord) -> UserDataSyncHistoryTranscriptV1? {
-        guard record.speakerTranscriptState == .ready,
-              record.speakerTranscriptUpdatedAt.timeIntervalSince1970 > 0,
-              let transcript = record.speakerTranscript, transcript.isValid else { return nil }
-        return UserDataSyncHistoryTranscriptV1(
-            recordID: record.id,
-            updatedAt: record.speakerTranscriptUpdatedAt,
-            transcript: transcript
-        )
-    }
-
-    /// The confirmed speaker names as a sync component; an empty list
-    /// removes the names on other devices.
-    private func synchronizedSpeakerNames(
-        for record: TranscriptionRecord,
-        transcript: UserDataSyncHistoryTranscriptV1
-    ) -> UserDataSyncHistorySpeakersV1? {
-        guard record.speakerNamesUpdatedAt.timeIntervalSince1970 > 0 else { return nil }
-        return UserDataSyncHistorySpeakersV1(
-            recordID: record.id,
-            updatedAt: record.speakerNamesUpdatedAt,
-            transcriptRevision: transcript.revision,
-            table: record.speakerNames
-        )
-    }
-
-    func userDataSyncHistoryDeletions() -> [UserDataSyncHistoryDeletion] {
-        guard historySyncPreferences?.isEnabled == true else { return [] }
-        return historySyncPreferences?.explicitDeletions.compactMap { key, date in
-            UUID(uuidString: key).map {
-                UserDataSyncHistoryDeletion(recordID: $0, deletedAt: date)
-            }
-        } ?? []
-    }
-
-    func applyUserDataSyncMutations(_ mutations: [UserDataSyncMutation]) throws {
-        var deletedIDs: [UUID] = []
-        var upsertedIDs = Set<UUID>()
-        for mutation in mutations {
-            switch mutation {
-            case .upsertHistoryContent(let content):
-                guard historySyncPreferences?.isSuppressed(content.recordID) != true else { continue }
-                let record = remoteRecord(for: content.recordID, timestamp: content.createdAt)
-                guard content.updatedAt >= synchronizedTimestamp(
-                    record.contentUpdatedAt,
-                    fallback: record.timestamp
-                ) else { continue }
-                upsertedIDs.insert(content.recordID)
-                let previousContent = HistoryTranscriptionVersion.capture(record)
-                if let reset = content.alignmentResetAt,
-                   Self.isSyncedDate(reset, laterThan: record.transcriptionAlignmentResetAt) {
-                    // Microphone-channel evidence describes the unchanged audio and survives this reset.
-                    record.speakerTranscriptData = nil
-                    record.speakerTranscriptStateRaw = nil
-                    record.speakerNamesData = nil
-                    record.pendingSpeakerNamesData = nil
-                    record.timedTextData = nil
-                    record.timedTextGranularityRaw = nil
-                    record.speakerWordsData = nil
-                    record.speakerWordsAreFromSecondPass = nil
-                    record.transcriptionAlignmentResetAt = reset
-                    record.speakerTranscriptUpdatedAt = max(record.speakerTranscriptUpdatedAt, reset)
-                    record.speakerNamesUpdatedAt = max(record.speakerNamesUpdatedAt, reset)
-                }
-                record.timestamp = content.createdAt
-                record.rawText = content.rawTranscript
-                record.finalText = content.finalText
-                record.renderedDocument = content.renderedDocument
-                record.synchronizedStructuredDocument = content.structuredDocument
-                record.appName = content.appDisplayName
-                record.durationSeconds = content.durationSeconds
-                record.language = content.detectedLanguage
-                record.engineUsed = content.engineDisplayName
-                record.modelUsed = content.modelDisplayName
-                record.wordsCount = WordCount.count(in: content.finalText)
-                record.originDeviceID = content.originDeviceID
-                record.originPlatformRaw = content.originPlatform
-                record.sourceRaw = content.source
-                record.processingStateRaw = content.processingState
-                record.processingFailureCategory = content.processingFailureCategory
-                record.processingFailureMessage = content.processingFailureMessage
-                // Clients that predate LLM usage send none; keep the usage this Mac knows.
-                if let usage = content.llmUsage, HistoryLLMUsage.decode(record.llmUsageData) != usage {
-                    record.llmUsageData = usage.encodedData()
-                }
-                record.contentUpdatedAt = content.updatedAt
-                if !previousContent.matchesContent(of: record) {
-                    // A remote replacement has no known local version provenance.
-                    // An unchanged sync echo can retain the active local source.
-                    record.activeTranscriptionVersionID = nil
-                    // The dictation's times only stay where a saved original keeps its text.
-                    if !record.hasText(of: previousContent),
-                       (try? record.savedTranscriptionVersions())?.contains(where: { $0.id == record.id }) != true {
-                        record.dictationStopToTranscriptSeconds = nil
-                        record.dictationWorkflowSeconds = nil
-                    }
-                }
-            case .upsertHistoryInbox(let inbox):
-                guard historySyncPreferences?.isSuppressed(inbox.recordID) != true else { continue }
-                let record = remoteRecord(for: inbox.recordID, timestamp: inbox.updatedAt)
-                guard inbox.updatedAt >= synchronizedTimestamp(
-                    record.inboxUpdatedAt,
-                    fallback: record.timestamp
-                ) else { continue }
-                record.inboxStateRaw = inbox.state
-                record.inboxKindRaw = inbox.kind
-                record.inboxCompletionPolicyRaw = inbox.completionPolicy.rawValue
-                record.inboxCompletedAt = inbox.completedAt
-                record.inboxSafeActionData = inbox.safeAction.flatMap {
-                    try? JSONEncoder().encode($0)
-                }
-                record.inboxUpdatedAt = inbox.updatedAt
-            case .upsertHistoryAudio(let audio):
-                guard historySyncPreferences?.isSuppressed(audio.recordID) != true,
-                      audio.isValid else { continue }
-                let record = remoteRecord(for: audio.recordID, timestamp: audio.createdAt)
-                guard audio.updatedAt >= synchronizedTimestamp(
-                    record.audioUpdatedAt,
-                    fallback: record.timestamp
-                ) else { continue }
-                record.remoteAudioRelativePath = audio.relativeAssetPath
-                record.remoteAudioMediaType = audio.mediaType
-                record.remoteAudioByteCount = audio.byteCount
-                record.remoteAudioSHA256 = audio.sha256
-                record.remoteAudioCreatedAt = audio.createdAt
-                record.remoteAudioDurationSeconds = audio.durationSeconds
-                record.audioUpdatedAt = audio.updatedAt
-                record.historySyncAudioEligible = false
-            case .upsertHistoryTranscript(let transcript):
-                guard historySyncPreferences?.isSuppressed(transcript.recordID) != true,
-                      transcript.isValid else { continue }
-                let record = remoteRecord(for: transcript.recordID, timestamp: transcript.updatedAt)
-                guard transcript.updatedAt >= record.speakerTranscriptUpdatedAt else { continue }
-                upsertedIDs.insert(transcript.recordID)
-                let replacedRevision = record.speakerTranscript?.revision
-                record.speakerTranscript = transcript.speakerTranscript
-                record.speakerTranscriptState = .ready
-                record.speakerTranscriptUpdatedAt = transcript.updatedAt
-                if replacedRevision != transcript.revision {
-                    applyWaitingSpeakerNames(to: record, revision: transcript.revision)
-                }
-            case .upsertHistorySpeakers(let speakers):
-                guard historySyncPreferences?.isSuppressed(speakers.recordID) != true,
-                      speakers.isValid else { continue }
-                let record = remoteRecord(for: speakers.recordID, timestamp: speakers.updatedAt)
-                applySynchronizedSpeakerNames(speakers, to: record)
-                upsertedIDs.insert(speakers.recordID)
-            case .deleteHistory(let recordID):
-                if let record = record(withID: recordID) {
-                    deleteAudioFile(for: record)
-                    modelContext.delete(record)
-                    deletedIDs.append(recordID)
-                }
-            case .upsertDictionary,
-                 .restoreLegacyDictionaryRegex,
-                 .deleteDictionary,
-                 .upsertSnippet,
-                 .restoreSnippetTags,
-                 .deleteSnippet:
-                continue
-            }
-        }
-        try modelContext.save()
-        refreshRecentRecords()
-        // A record changed and deleted in one batch is only reported as removed.
-        upsertedIDs.subtract(deletedIDs)
-        if !upsertedIDs.isEmpty { changes.send(.upserted(upsertedIDs)) }
-        if !deletedIDs.isEmpty { changes.send(.removed(Set(deletedIDs))) }
-    }
-
-    /// Names another device gave. Names for another transcript than the
-    /// current one, an outdated one or one still on its way, wait apart and
-    /// leave the current names alone.
-    private func applySynchronizedSpeakerNames(
-        _ speakers: UserDataSyncHistorySpeakersV1,
-        to record: TranscriptionRecord
-    ) {
-        // Read the stored table directly: the names may arrive before their transcript.
-        let local = record.speakerNamesData.flatMap {
-            try? JSONDecoder().decode(SpeakerNameTable.self, from: $0)
-        }
-        if let local, local.transcriptRevision == speakers.transcriptRevision {
-            // Same transcript: merge name by name, so concurrent names for
-            // different speakers on two devices both survive.
-            mergeSpeakerNames(speakers.entries, cleared: speakers.cleared, at: speakers.updatedAt, into: local, of: record)
-            return
-        }
-        let remote = speakers.nameTable(keepingSuggestionsFrom: nil)
-        let current = record.speakerTranscript?.revision
-        if let current, current != speakers.transcriptRevision {
-            record.pendingSpeakerNames = PendingSpeakerNames.adding(
-                remote, at: speakers.updatedAt, to: record.pendingSpeakerNames
-            )
-            return
-        }
-        if let local {
-            // The stored names belong to another revision. Names for the
-            // current transcript replace them, however recent they are;
-            // before any transcript is there the newer names come first.
-            guard current != nil || speakers.updatedAt >= record.speakerNamesUpdatedAt else {
-                record.pendingSpeakerNames = PendingSpeakerNames.adding(
-                    remote, at: speakers.updatedAt, to: record.pendingSpeakerNames
-                )
-                return
-            }
-            record.pendingSpeakerNames = PendingSpeakerNames.adding(
-                local, at: record.speakerNamesUpdatedAt, to: record.pendingSpeakerNames
-            )
-        } else {
-            guard speakers.updatedAt >= record.speakerNamesUpdatedAt else { return }
-        }
-        record.speakerNamesData = try? JSONEncoder().encode(remote)
-        record.speakerNamesUpdatedAt = speakers.updatedAt
-    }
-
-    /// Names that waited for a transcript become its names when it arrives;
-    /// the names they replace wait in turn, should their transcript come back.
-    private func applyWaitingSpeakerNames(to record: TranscriptionRecord, revision: UUID) {
-        var waiting = record.pendingSpeakerNames
-        guard let index = waiting.firstIndex(where: { $0.table.transcriptRevision == revision }) else { return }
-        let names = waiting.remove(at: index)
-        let local = record.speakerNamesData.flatMap {
-            try? JSONDecoder().decode(SpeakerNameTable.self, from: $0)
-        }
-        if let local, local.transcriptRevision == revision {
-            mergeSpeakerNames(
-                names.table.confirmedEntries,
-                cleared: names.table.cleared,
-                at: names.updatedAt,
-                into: local,
-                of: record
-            )
-        } else {
-            if let local {
-                waiting = PendingSpeakerNames.adding(local, at: record.speakerNamesUpdatedAt, to: waiting)
-            }
-            record.speakerNamesData = try? JSONEncoder().encode(names.table)
-            record.speakerNamesUpdatedAt = names.updatedAt
-        }
-        record.pendingSpeakerNames = waiting
-    }
-
-    /// Merges another device's names into the stored ones for the same
-    /// transcript. Holding a name the other device lacks dates the merged
-    /// table newer than its names, so it is published and that device converges.
-    private func mergeSpeakerNames(
-        _ names: [SpeakerNameTable.Entry],
-        cleared: [SpeakerNameTable.ClearedName],
-        at date: Date,
-        into local: SpeakerNameTable,
-        of record: TranscriptionRecord
-    ) {
-        var merged = local
-        let publishes = merged.merge(
-            names: names,
-            cleared: cleared,
-            remoteDate: date,
-            localDate: record.speakerNamesUpdatedAt
-        )
-        record.speakerNamesData = try? JSONEncoder().encode(merged)
-        let newest = max(record.speakerNamesUpdatedAt, date)
-        record.speakerNamesUpdatedAt = publishes ? max(newest, Date(), date.addingTimeInterval(0.001)) : newest
-    }
-
-    func installSynchronizedAudio(recordID: UUID, sourceURL: URL) throws {
-        guard let record = record(withID: recordID) else { return }
-        let fileName = "\(recordID.uuidString.lowercased()).wav"
-        let destination = audioDirectory.appendingPathComponent(fileName)
-        let temporary = audioDirectory.appendingPathComponent(".\(UUID().uuidString).partial")
-        try FileManager.default.copyItem(at: sourceURL, to: temporary)
-        defer {
-            if FileManager.default.fileExists(atPath: temporary.path) {
-                try? FileManager.default.removeItem(at: temporary)
-            }
-        }
-        if FileManager.default.fileExists(atPath: destination.path) {
-            _ = try FileManager.default.replaceItemAt(destination, withItemAt: temporary)
-        } else {
-            try FileManager.default.moveItem(at: temporary, to: destination)
-        }
-        record.audioFileName = fileName
-        try modelContext.save()
-        refreshRecentRecords()
-    }
-
-    /// Records that received a synchronized audio descriptor, newest first. Sync uses this
-    /// instead of loading the full history to find audio that still has to be installed.
-    func recordsWithSynchronizedAudio() throws -> [TranscriptionRecord] {
-        let descriptor = FetchDescriptor<TranscriptionRecord>(
-            predicate: #Predicate { $0.remoteAudioRelativePath != nil },
-            sortBy: [
-                SortDescriptor(\.timestamp, order: .reverse),
-                SortDescriptor(\.id, order: .forward),
-            ]
-        )
-        do {
-            return try modelContext.fetch(descriptor)
-        } catch {
-            logger.error("Failed to fetch synchronized audio records: \(error.localizedDescription)")
-            throw error
-        }
-    }
-
-    func synchronizedAudioDescriptor(
-        for record: TranscriptionRecord
-    ) -> UserDataSyncHistoryAudioV1? {
-        guard let relativeAssetPath = record.remoteAudioRelativePath,
-              let mediaType = record.remoteAudioMediaType,
-              let sha256 = record.remoteAudioSHA256,
-              let createdAt = record.remoteAudioCreatedAt else {
-            return nil
-        }
-        let descriptor = UserDataSyncHistoryAudioV1(
-            recordID: record.id,
-            updatedAt: synchronizedTimestamp(record.audioUpdatedAt, fallback: record.timestamp),
-            relativeAssetPath: relativeAssetPath,
-            mediaType: mediaType,
-            byteCount: record.remoteAudioByteCount,
-            sha256: sha256,
-            createdAt: createdAt,
-            durationSeconds: record.remoteAudioDurationSeconds
-        )
-        return descriptor.isValid ? descriptor : nil
-    }
-
-    private func remoteRecord(for id: UUID, timestamp: Date) -> TranscriptionRecord {
-        if let existing = record(withID: id) { return existing }
-        let record = TranscriptionRecord(
-            id: id,
-            timestamp: timestamp,
-            rawText: "",
-            finalText: "",
-            durationSeconds: 0,
-            engineUsed: "remote"
-        )
-        record.source = .other
-        record.processingState = .importing
-        record.historySyncAudioEligible = false
-        modelContext.insert(record)
-        return record
-    }
-
-    /// Sync files keep dates to the millisecond and round them, so this
-    /// Mac's own change reads back up to half a millisecond later than it
-    /// happened. Taken for another device's newer choice of version, it threw
-    /// away the word timing and speakers of the version just chosen. At the
-    /// files' precision both are the same moment.
     static func isSyncedDate(_ synced: Date, laterThan local: Date?) -> Bool {
         guard let local else { return true }
         return (synced.timeIntervalSinceReferenceDate * 1_000).rounded()
             > (local.timeIntervalSinceReferenceDate * 1_000).rounded()
-    }
-
-    private func synchronizedTimestamp(_ value: Date, fallback: Date) -> Date {
-        value.timeIntervalSince1970 > 0 ? value : fallback
     }
 
     private func refreshRecentRecords() {

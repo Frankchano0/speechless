@@ -93,8 +93,6 @@ enum HistorySyncAssetStore {
         guard url.path.hasPrefix(packagePath) else {
             throw HistorySyncAssetStoreError.invalidDescriptor
         }
-        try? FileManager.default.startDownloadingUbiquitousItem(at: url)
-
         for attempt in 0..<40 {
             if FileManager.default.fileExists(atPath: url.path),
                let digest = try? sha256AndSize(of: url),

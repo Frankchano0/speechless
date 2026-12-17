@@ -428,9 +428,6 @@ struct PluginSettingsView: View {
     @ObservedObject private var registryService = PluginRegistryService.shared
     @ObservedObject private var modelManager = ServiceContainer.shared.modelManagerService
     @ObservedObject private var managedPolicyService = ServiceContainer.shared.managedPolicyService
-    /// Both redraw Discover when Premium access changes.
-    @ObservedObject private var premiumAccountService = ServiceContainer.shared.premiumAccountService
-    @ObservedObject private var licenseService = ServiceContainer.shared.licenseService
     /// Set when the view shows one installed plugin from the sidebar instead of the marketplace.
     private let focusedPluginId: String?
     @State private var showUninstallAlert = false
@@ -1178,11 +1175,8 @@ struct PluginSettingsView: View {
     // MARK: - Available Tab
 
     private var availablePlugins: [RegistryPlugin] {
-        // Without Premium, Premium-only plugins are offered only where purchase prompts may show.
-        let offersPremiumOnly = registryService.canDownloadPremiumPlugins
-            || !ManagedPromptPolicy.suppressesOptionalPrompts(managedPolicyService.current)
         return registryService.registry.filter { registryPlugin in
-            if registryPlugin.isPremiumOnly, !offersPremiumOnly { return false }
+            if registryPlugin.isPremiumOnly { return false }
             let info = registryService.installInfo(for: registryPlugin.id)
             if case .notInstalled = info { return true }
             return false
@@ -1353,14 +1347,7 @@ struct PluginSettingsView: View {
     }
 
     private var discoverHero: some View {
-        Button {
-            openExternalURL(localizedTypeWhisperAddonsURLString())
-        } label: {
-            discoverHeroContent
-        }
-        .buttonStyle(.plain)
-        .help(localizedAppText("Open TypeWhisper add-ons website", de: "TypeWhisper-Add-ons-Webseite öffnen"))
-        .accessibilityLabel(localizedAppText("Open TypeWhisper add-ons website", de: "TypeWhisper-Add-ons-Webseite öffnen"))
+        discoverHeroContent
     }
 
     private var discoverHeroContent: some View {
@@ -1410,8 +1397,9 @@ struct PluginSettingsView: View {
                 .foregroundStyle(.primary)
 
             Text(localizedAppText(
-                "Browse add-ons on the TypeWhisper website and install them directly here.",
-                de: "Durchsuche Add-ons auf der TypeWhisper-Webseite und installiere sie direkt hier."
+                "Browse the community catalog and install plugins directly here.",
+                de: "Durchsuche den Community-Katalog und installiere Plugins direkt hier.",
+                zh: "浏览社区插件目录，并在这里直接安装。"
             ))
             .font(.caption)
             .foregroundStyle(.secondary)
@@ -1420,7 +1408,7 @@ struct PluginSettingsView: View {
     }
 
     private var discoverHeroCompactLink: some View {
-        Label(localizedAppText("Open online catalog", de: "Online-Katalog öffnen"), systemImage: "arrow.up.right.square")
+        Label(localizedAppText("Community catalog", de: "Community-Katalog", zh: "社区插件目录"), systemImage: "person.2")
             .labelStyle(.titleAndIcon)
             .font(.caption.weight(.semibold))
             .foregroundStyle(.secondary)
@@ -1713,15 +1701,11 @@ struct PluginSettingsView: View {
             installState: registryService.installStates[plugin.id],
             detailsURLString: detailsURLString,
             policyRefusal: PluginRegistryService.installRefusal(for: plugin, policy: pluginManager.providerPolicy),
-            premiumAccess: plugin.isPremiumOnly
-                ? (registryService.canDownloadPremiumPlugins ? .granted : .missing)
-                : nil,
+            premiumAccess: nil,
             onInstall: {
                 startInstall(plugin)
             },
-            onShowPremium: {
-                SettingsNavigationCoordinator.shared.navigate(to: .premium)
-            },
+            onShowPremium: {},
             onOpenDetails: {
                 openExternalURL(detailsURLString)
             }
@@ -1881,110 +1865,13 @@ struct PluginSettingsView: View {
 
 // MARK: - Shared Components
 
-private let typeWhisperAddonSlugsByPluginID: [String: String] = [
-    "com.typewhisper.assemblyai": "assemblyai",
-    "com.typewhisper.cartesia": "cartesia",
-    "com.typewhisper.cerebras": "cerebras",
-    "com.typewhisper.claude": "claude",
-    "com.typewhisper.cloudflare-asr": "cloudflare-asr",
-    "com.typewhisper.cohere": "cohere",
-    "com.typewhisper.deepgram": "deepgram",
-    "com.typewhisper.elevenlabs": "elevenlabs",
-    "com.typewhisper.memory.file": "file-memory",
-    "com.typewhisper.filler-words": "filler-words",
-    "com.typewhisper.fireworks": "fireworks",
-    "com.typewhisper.gemini": "gemini",
-    "com.typewhisper.gigaam": "gigaam",
-    "com.typewhisper.gemma4": "local-llm-mlx",
-    "com.typewhisper.gladia": "gladia",
-    "com.typewhisper.google-cloud-stt": "google-cloud-stt",
-    "com.typewhisper.granite": "granite",
-    "com.typewhisper.groq": "groq",
-    "com.typewhisper.linear": "linear",
-    "com.typewhisper.livetranscript": "live-transcript",
-    "com.typewhisper.local-llm-llamacpp": "local-llm-llamacpp",
-    "com.typewhisper.local-llm-mlx": "local-llm-mlx",
-    "com.typewhisper.meta": "meta",
-    "com.typewhisper.microsoft-ai": "microsoft-ai",
-    "com.typewhisper.obsidian": "obsidian",
-    "com.typewhisper.openai-compatible": "openai-compatible",
-    "com.typewhisper.openai": "openai",
-    "com.typewhisper.memory.openai-vector": "openai-vector-memory",
-    "com.typewhisper.openrouter": "openrouter",
-    "com.typewhisper.parakeet": "parakeet",
-    "com.typewhisper.qwen3": "qwen3-asr",
-    "com.typewhisper.reson8": "reson8",
-    "com.typewhisper.script": "script-runner",
-    "com.typewhisper.smallest-pulse": "smallest-pulse",
-    "com.typewhisper.soniox": "soniox",
-    "com.typewhisper.sov-transcribe": "sov-transcribe",
-    "com.typewhisper.speechanalyzer": "apple-speech",
-    "com.typewhisper.speechmatics": "speechmatics",
-    "com.typewhisper.tts.supertonic": "supertonic",
-    "com.typewhisper.vercel-ai-gateway": "vercel-ai-gateway",
-    "com.typewhisper.voxtral": "voxtral",
-    "com.typewhisper.webhook": "webhook",
-    "com.typewhisper.whisperkit": "whisperkit",
-    "com.typewhisper.xai": "xai-grok"
-]
-
-private let supportedTypeWhisperWebsiteLocalePathComponents: Set<String> = ["de", "en"]
-
-private func localizedTypeWhisperAddonsURLString() -> String {
-    "https://www.typewhisper.com/\(typeWhisperWebsiteLocalePathComponent())/addons/"
-}
-
-private func localizedTypeWhisperAddonURLString(slug: String) -> String {
-    "https://www.typewhisper.com/\(typeWhisperWebsiteLocalePathComponent())/addons/\(slug)/"
-}
-
-private func typeWhisperWebsiteLocalePathComponent() -> String {
-    let languageCode = preferredAppLanguageCode()
-        .split(separator: "-")
-        .first
-        .map(String.init) ?? "en"
-    return supportedTypeWhisperWebsiteLocalePathComponents.contains(languageCode) ? languageCode : "en"
-}
-
-private func localizedTypeWhisperAddonURLString(from urlString: String?) -> String? {
-    guard let url = validatedExternalURL(urlString),
-          let host = url.host()?.lowercased(),
-          host == "typewhisper.com" || host == "www.typewhisper.com" else {
-        return nil
-    }
-
-    let components = url.pathComponents.filter { $0 != "/" }
-    if components.count >= 2, components[0] == "addons" {
-        return localizedTypeWhisperAddonURLString(slug: components[1])
-    }
-    if components.count >= 3,
-       supportedTypeWhisperWebsiteLocalePathComponents.contains(components[0]),
-       components[1] == "addons" {
-        return localizedTypeWhisperAddonURLString(slug: components[2])
-    }
-
-    return nil
-}
-
 private func pluginDetailURLString(
     pluginId: String,
     registryDetailsURL: String?,
     manifestDetailsURL: String? = nil
 ) -> String? {
-    if let slug = typeWhisperAddonSlugsByPluginID[pluginId] {
-        return localizedTypeWhisperAddonURLString(slug: slug)
-    }
-
-    if let localizedRegistryDetailsURL = localizedTypeWhisperAddonURLString(from: registryDetailsURL) {
-        return localizedRegistryDetailsURL
-    }
-
     if validatedExternalURL(registryDetailsURL) != nil {
         return registryDetailsURL
-    }
-
-    if let localizedManifestDetailsURL = localizedTypeWhisperAddonURLString(from: manifestDetailsURL) {
-        return localizedManifestDetailsURL
     }
 
     if validatedExternalURL(manifestDetailsURL) != nil {
@@ -2678,16 +2565,10 @@ private struct ModuleEngineStatusView: View {
 
             if let reason = availability.unavailableReason {
                 HStack(alignment: .firstTextBaseline, spacing: 10) {
-                    Label(reason, systemImage: availability.needsPremium ? "lock.fill" : "exclamationmark.triangle.fill")
+                    Label(reason, systemImage: "exclamationmark.triangle.fill")
                         .font(.callout)
                         .foregroundStyle(.orange)
                         .fixedSize(horizontal: false, vertical: true)
-                    if availability.needsPremium, !ManagedPromptPolicy.suppressesOptionalPrompts(managedPolicyService.current) {
-                        Button(ModuleEngineOfferText.showPremium) {
-                            SettingsNavigationCoordinator.shared.navigate(to: .premium)
-                        }
-                        .controlSize(.small)
-                    }
                 }
             } else if let preparationError {
                 Label(preparationError, systemImage: "exclamationmark.triangle.fill")
@@ -2704,33 +2585,19 @@ private struct ModuleEngineStatusView: View {
 /// The texts of a module engine that only lacks Premium.
 enum ModuleEngineOfferText {
     static var premiumBadge: String {
-        localizedAppText("Premium", de: "Premium", ja: "Premium", zh: "Premium", es: "Premium")
+        ""
     }
 
     static var access: String {
-        localizedAppText(
-            "Part of TypeWhisper Premium. It runs on this Mac, so audio stays on the Mac.",
-            de: "Teil von TypeWhisper Premium. Läuft auf diesem Mac, das Audio bleibt also auf dem Mac.",
-            ja: "TypeWhisper Premiumに含まれます。このMacで動作するため、音声はMacの外に出ません。",
-            zh: "TypeWhisper Premium 的一部分。它在这台 Mac 上运行，因此音频不会离开 Mac。",
-            es: "Forma parte de TypeWhisper Premium. Funciona en este Mac, así que el audio no sale del Mac.",
-            ru: "Входит в TypeWhisper Premium. Работает на этом Mac, поэтому аудио не покидает Mac."
-        )
+        ""
     }
 
     static var compatibility: String {
-        localizedAppText(
-            "Included with TypeWhisper Premium.",
-            de: "In TypeWhisper Premium enthalten.",
-            ja: "TypeWhisper Premiumに含まれています。",
-            zh: "包含在 TypeWhisper Premium 中。",
-            es: "Incluido en TypeWhisper Premium.",
-            ru: "Входит в TypeWhisper Premium."
-        )
+        ""
     }
 
     static var showPremium: String {
-        localizedAppText("Show Premium", de: "Premium anzeigen", ja: "Premiumを表示", zh: "查看 Premium", es: "Ver Premium", ru: "Показать Premium")
+        ""
     }
 
     static var openSettings: String {
@@ -2752,26 +2619,10 @@ enum ModuleEngineOfferText {
         )
     }
 }
-
-private struct PremiumStatusBadge: View {
-    var body: some View {
-        Label(ModuleEngineOfferText.premiumBadge, systemImage: "sparkles")
-            .font(.caption2.weight(.medium))
-            .padding(.horizontal, 6)
-            .padding(.vertical, 2)
-            .background(RoundedRectangle(cornerRadius: 6).fill(Color.purple.opacity(0.14)))
-            .foregroundStyle(.purple)
-            .accessibilityElement(children: .ignore)
-            .accessibilityAddTraits(.isStaticText)
-            .accessibilityLabel(ModuleEngineOfferText.premiumBadge)
-    }
-}
-
-/// Premium, Local and Transcription, read as one element.
+/// Local and Transcription, read as one element.
 private struct ModuleEngineOfferBadgeLine: View {
     var body: some View {
         HStack(spacing: 6) {
-            PremiumStatusBadge()
             HostingBadge(hosting: .local)
             PluginCategoryBadge(category: .transcription)
         }
@@ -2861,9 +2712,7 @@ private struct ModuleEngineOfferDetailView: View {
                 .fixedSize(horizontal: false, vertical: true)
 
             VStack(alignment: .leading, spacing: 10) {
-                Label(ModuleEngineOfferText.access, systemImage: "lock.shield")
-                Label(ModuleEngineOfferText.compatibility, systemImage: "checkmark.seal")
-                if needsPremium, let reason = snapshot.availability.unavailableReason {
+                if let reason = snapshot.availability.unavailableReason {
                     Label(reason, systemImage: "info.circle")
                         .foregroundStyle(.orange)
                 }
@@ -2879,16 +2728,14 @@ private struct ModuleEngineOfferDetailView: View {
                 }
                 .keyboardShortcut(.cancelAction)
 
-                Button(needsPremium ? ModuleEngineOfferText.showPremium : ModuleEngineOfferText.openSettings) {
+                if !needsPremium {
+                    Button(ModuleEngineOfferText.openSettings) {
                     dismiss()
-                    if needsPremium {
-                        SettingsNavigationCoordinator.shared.navigate(to: .premium)
-                    } else {
                         SettingsNavigationCoordinator.shared.navigate(to: .installedPlugin(pluginId: pluginId))
                     }
+                    .buttonStyle(.borderedProminent)
+                    .keyboardShortcut(.defaultAction)
                 }
-                .buttonStyle(.borderedProminent)
-                .keyboardShortcut(.defaultAction)
             }
         }
         .padding(24)
@@ -2937,9 +2784,6 @@ private struct AvailablePluginRow: View {
                 }
 
                 HStack(spacing: 6) {
-                    if premiumAccess != nil {
-                        PremiumStatusBadge()
-                    }
                     PluginBadgeLine(source: source, hosting: plugin.resolvedHosting, categories: categories)
                 }
 
@@ -2978,15 +2822,8 @@ private struct AvailablePluginRow: View {
                         .help(policyRefusal)
                         // Read with the card's description instead, together with the reason.
                         .accessibilityHidden(true)
-                } else if premiumAccess == .missing, installState?.isInProgress != true {
-                    Button {
-                        onShowPremium()
-                    } label: {
-                        Label(ModuleEngineOfferText.showPremium, systemImage: "sparkles")
-                    }
-                    .buttonStyle(.borderedProminent)
-                    .controlSize(.small)
-                    .accessibilityLabel(showPremiumAccessibilityLabel)
+                } else if premiumAccess == .missing {
+                    EmptyView()
                 } else if case .error = installState {
                     Button(String(localized: "Retry")) {
                         onInstall()
@@ -3040,17 +2877,6 @@ private struct AvailablePluginRow: View {
     private var policyRefusalAccessibilityText: String? {
         guard let policyRefusal else { return nil }
         return "\(String(localized: "Not allowed by your organization")): \(policyRefusal)"
-    }
-
-    private var showPremiumAccessibilityLabel: String {
-        localizedAppText(
-            "Show Premium for \(plugin.name)",
-            de: "Premium für \(plugin.name) anzeigen",
-            ja: "\(plugin.name)のPremiumを表示",
-            zh: "查看“\(plugin.name)”的 Premium",
-            es: "Ver Premium para \(plugin.name)",
-            ru: "Показать Premium для «\(plugin.name)»"
-        )
     }
 
     private var retryInstallAccessibilityLabel: String {

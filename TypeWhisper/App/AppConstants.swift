@@ -376,89 +376,23 @@ enum AppConstants {
         #endif
     }()
 
-    // MARK: - Polar.sh Licensing
+    // MARK: - Removed commercial licensing and official website endpoints
     enum Polar {
-        static let organizationId = "96de503c-3c8b-4d08-9ded-c7f6e20fdde4"
-        /// Pinned license API contract. Unversioned requests follow Polar's Current version.
-        /// Polar removes a version two quarterly releases after it becomes Current and then
-        /// answers it with a bare 404, so `2026-10` stops working in early April 2027.
-        /// See https://polar.sh/docs/api-reference/versioning
-        static let apiVersion = "2026-10"
-        static let apiVersionHeader = "Polar-Version"
-        static let checkoutURL = "https://polar.sh/typewhisper"
-        static let customerPortalURL = "https://polar.sh/typewhisper/portal"
-
-        // Business Monthly
-        static let checkoutURLIndividual = "https://buy.polar.sh/polar_cl_Yfw7BSIXSNFESlrNPL0fNG8GHPqX9qhmxGce32wZfYJ"
-        static let checkoutURLTeam = "https://buy.polar.sh/polar_cl_kSqGfvss0Ces3W7R4xw7hr5NdgvEbPbhhUGRH4ad3Hj"
-        static let checkoutURLEnterprise = "https://buy.polar.sh/polar_cl_uzCNIsF0vY9gx2peWljyJU7JQoEzxHUueCPTA0MoOQe"
-
-        // Business Yearly: ten monthly prices for a year. Only Enterprise is
-        // sold yearly; Individual and Team are monthly or Lifetime.
-        static let checkoutURLEnterpriseYearly = "https://buy.polar.sh/polar_cl_LZkXVmog2aWoQqfWhIp19yEsaZNqHc0r3jU020T2oRi"
-
-        // Business Lifetime. Enterprise is sold as a subscription only.
-        static let checkoutURLIndividualLifetime = "https://buy.polar.sh/polar_cl_Uiv5AnvLoQjx4JowO3gGciT7MLOovY4oY4ESz3PIxgI"
-        static let checkoutURLTeamLifetime = "https://buy.polar.sh/polar_cl_GjG4jf1fT9HGQn051cgN6xsWH9Xm6Z7oe0Ke71xq6Po"
-
-        // Private Supporter
-        static let checkoutURLSupporterBronze = "https://buy.polar.sh/polar_cl_yilyo1V90RnuUX59V2PyLUIg45FpzYI8aMhG824wYn8"
-        static let checkoutURLSupporterSilver = "https://buy.polar.sh/polar_cl_lXFAqnanhrrPd1RZ95SCb2L05L3lNrUQIkYVd0ZmK5b"
-        static let checkoutURLSupporterGold = "https://buy.polar.sh/polar_cl_FpojMlLmyF73gOqpXLihSE0lNYnoQoaMxGp724IIor4"
-
-        static func attributedCheckoutURL(
-            baseURL: String,
-            source: String,
-            medium: String,
-            content: String
-        ) -> URL? {
-            guard var components = URLComponents(string: baseURL) else { return nil }
-            var queryItems = components.queryItems ?? []
-            queryItems.removeAll { item in
-                ["utm_source", "utm_medium", "utm_content"].contains(item.name)
-            }
-            queryItems.append(contentsOf: [
-                URLQueryItem(name: "utm_source", value: source),
-                URLQueryItem(name: "utm_medium", value: medium),
-                URLQueryItem(name: "utm_content", value: content),
-            ])
-            components.queryItems = queryItems
-            return components.url
-        }
-
-        static func appCheckoutURL(baseURL: String, content: String) -> URL? {
-            attributedCheckoutURL(
-                baseURL: baseURL,
-                source: "typewhisper_mac",
-                medium: "app",
-                content: "mac_\(content)"
-            )
-        }
+        static let checkoutURL = ""
+        static let customerPortalURL = ""
+        static let apiVersion = ""
+        static let apiVersionHeader = ""
+        static func appCheckoutURL(baseURL: String, content: String) -> URL? { nil }
     }
 
     enum Website {
-        private static var localeSegment: String {
-            let preferred = UserDefaults.standard.string(forKey: UserDefaultsKeys.preferredAppLanguage)
-                ?? Bundle.main.preferredLocalizations.first
-                ?? Locale.preferredLanguages.first
-                ?? "en"
-            return preferred.hasPrefix("de") ? "de" : "en"
-        }
-
-        private static let rootURL = "https://www.typewhisper.com"
-        static let licensingEmailURL = URL(string: "mailto:licensing@typewhisper.com")!
-
-        static var pricingURL: URL {
-            URL(string: "\(rootURL)/\(localeSegment)/pricing/")!
-        }
-
-        static var teamContactURL: URL {
-            URL(string: "\(rootURL)/\(localeSegment)/business/") ?? licensingEmailURL
-        }
+        static let licensingEmailURL = URL(string: "mailto:removed@localhost")!
+        static let pricingURL = URL(string: "about:blank")!
+        static let teamContactURL = URL(string: "about:blank")!
     }
 
     enum IOSCompanion {
-        static let appStoreURL = URL(string: "https://apps.apple.com/app/id6759319267")!
+        static let appStoreURL = URL(string: "about:blank")!
         static let promoCampaignIdentifier = "ios-app-store-launch-2026-09"
     }
 

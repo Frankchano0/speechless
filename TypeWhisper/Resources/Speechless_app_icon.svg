@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-labelledby="title desc">
+  <title id="title">Speechless app icon</title>
+  <desc id="desc">Deep navy rounded square with three dots: a large white dot on the left, a medium white dot slightly raised in the middle, and a small sky-blue dot slightly lowered on the right.</desc>
+  <rect x="0" y="0" width="1024" height="1024" rx="228" fill="#162048"/>
+  <circle cx="295" cy="513" r="136" fill="#FFFFFF"/>
+  <circle cx="562" cy="447" r="73" fill="#FFFFFF"/>
+  <circle cx="799" cy="574" r="65" fill="#7BABFE"/>
+</svg>

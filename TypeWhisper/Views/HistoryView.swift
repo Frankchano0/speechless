@@ -422,7 +422,6 @@ struct HistoryView: View {
                             viewModel.markComplete(viewModel.selectedRecords)
                         }
                     }
-                    askHistoryButton(about: viewModel.selectedRecords)
                     moduleRecordActionButtons(for: viewModel.selectedRecords)
                 }
             }
@@ -593,7 +592,6 @@ struct HistoryView: View {
             Button(comparisonActionTitle(record)) { comparisonRecord = record }
                 .disabled(viewModel.isDirty || !canCompare(record))
         }
-        askHistoryButton(about: selected)
         moduleRecordActionButtons(for: selected)
 
         Menu(String(localized: "Export as…")) {
@@ -615,19 +613,6 @@ struct HistoryView: View {
         Button(String(localized: "Delete"), role: .destructive) {
             viewModel.requestDeletion(of: Set(selected.map(\.id)))
         }
-    }
-
-    /// Opens Ask History for one recording or a selection of up to 50.
-    private func askHistoryButton(about records: [TranscriptionRecord]) -> some View {
-        Button(records.count == 1
-            ? String(localized: "askHistory.askAboutRecording")
-            : String(localized: "askHistory.askAboutRecordings")) {
-            ServiceContainer.shared.askHistoryPanelController.show(scope: AskHistoryConversationScope(records))
-        }
-        .disabled(records.isEmpty || records.count > AskHistorySession.maximumScopedRecords)
-        .help(records.count > AskHistorySession.maximumScopedRecords
-            ? String(format: String(localized: "askHistory.askAboutRecordings.tooMany"), AskHistorySession.maximumScopedRecords)
-            : "")
     }
 
     /// The modules' actions for one record or a selection.

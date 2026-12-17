@@ -1,0 +1,14 @@
+{
+  "id": "com.frank.typewhisper.memory.local-vector",
+  "name": "Local Vector Memory",
+  "version": "1.0.0",
+  "minHostVersion": "1.9.0",
+  "sdkCompatibilityVersion": "v1",
+  "minOSVersion": "14.0",
+  "supportedArchitectures": ["arm64"],
+  "description": "Store and retrieve memories locally through Ollama qwen3-embedding:0.6b.",
+  "category": "memory",
+  "hosting": "local",
+  "iconSystemName": "brain.filled.head.profile",
+  "principalClass": "LocalVectorMemoryPlugin"
+}

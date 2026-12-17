@@ -1,0 +1,11 @@
+{
+  "dictationModel": "mimo-v2.6:9b-mxfp8",
+  "enableNetworkQueries": false,
+  "enableReminders": false,
+  "staticTriggers": [
+    {
+      "phrases": ["输入示例署名"],
+      "output": "演示团队"
+    }
+  ]
+}

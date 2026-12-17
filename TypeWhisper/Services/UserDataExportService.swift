@@ -47,13 +47,6 @@ struct UserDataLocations: Sendable {
         ) {
             auxiliaryItems.append(groupContainer.appendingPathComponent(WidgetData.fileName))
         }
-        if let mirrorRoot = PremiumICloudBridgeConstants.localRootURL(fileManager: fileManager) {
-            auxiliaryItems.append(mirrorRoot.appendingPathComponent(
-                PremiumICloudBridgeConstants.packageDirectoryName,
-                isDirectory: true
-            ))
-            auxiliaryItems.append(PremiumICloudBridgeFileMirror.mirrorStateURL(localRoot: mirrorRoot))
-        }
         auxiliaryItems += temporaryItems(withPrefix: temporaryItemPrefix, fileManager: fileManager)
 
         return UserDataLocations(

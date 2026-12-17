@@ -1,5 +1,5 @@
 // api.js
-// Client for the TypeWhisper local HTTP API. The extension's host permissions
+// Client for the Speechless local HTTP API. The extension's host permissions
 // for 127.0.0.1 let the service worker and popup call it without CORS headers.
 
 const DEFAULT_PORT = 8978;
@@ -40,7 +40,7 @@ async function apiRequest(connection, method, path, options = {}) {
       signal: AbortSignal.timeout(timeoutMs),
     });
   } catch {
-    throw new APIError("offline", "TypeWhisper is not reachable");
+    throw new APIError("offline", "Speechless is not reachable");
   }
 
   const text = await response.text();
@@ -82,9 +82,9 @@ function putBrowserContext(connection, report, options) {
 }
 
 // context.js
-// Decides what the extension tells TypeWhisper about the active tab.
+// Decides what the extension tells Speechless about the active tab.
 
-/** TypeWhisper drops a report after three minutes, so it is repeated well before. */
+/** Speechless drops a report after three minutes, so it is repeated well before. */
 const REFRESH_INTERVAL_MS = 55_000;
 
 /**
@@ -178,7 +178,7 @@ const DEFAULT_SETTINGS = {
 };
 
 /**
- * The settings, with the API port and token from TypeWhisper when it hands them over.
+ * The settings, with the API port and token from Speechless when it hands them over.
  * `fromApp` tells the popup that nobody has to enter them.
  */
 async function getSettings() {
@@ -189,8 +189,8 @@ async function getSettings() {
 }
 
 /**
- * Whether this package runs inside TypeWhisper for Mac, which is the Safari package.
- * It stays true while TypeWhisper is not running, unlike a successful app connection.
+ * Whether this package runs inside Speechless for Mac, which is the Safari package.
+ * It stays true while Speechless is not running, unlike a successful app connection.
  */
 function hasAppMessaging(runtime = defaultRuntime()) {
   return typeof runtime?.sendNativeMessage === "function";
@@ -201,10 +201,10 @@ function defaultRuntime() {
 }
 
 /**
- * In Safari the extension ships inside TypeWhisper for Mac, whose extension handler returns
+ * In Safari the extension ships inside Speechless for Mac, whose extension handler returns
  * the port and token of the running API server. Chrome and Firefox packages do not request
  * native messaging, so their runtime has no `sendNativeMessage` and this returns null.
- * It also returns null while TypeWhisper is not running or its API server is off.
+ * It also returns null while Speechless is not running or its API server is off.
  */
 async function getAppConnection(runtime = defaultRuntime()) {
   if (!hasAppMessaging(runtime)) return null;
@@ -224,7 +224,7 @@ function saveSettings(changes) {
   return chrome.storage.local.set(changes);
 }
 
-/** A random id that lets TypeWhisper tell this browser's reports apart from others. */
+/** A random id that lets Speechless tell this browser's reports apart from others. */
 async function getClientId() {
   const { clientId } = await chrome.storage.local.get("clientId");
   if (clientId) return clientId;
@@ -283,7 +283,7 @@ async function setUp() {
 
 let reportQueue = Promise.resolve();
 
-/** Reports run one after another so TypeWhisper receives them in order. */
+/** Reports run one after another so Speechless receives them in order. */
 function queueContextReport() {
   reportQueue = reportQueue.then(reportContext, reportContext);
   return reportQueue;
@@ -361,7 +361,7 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
 let toggleInFlight = null;
 
 /**
- * Starts a dictation, or stops the running one. TypeWhisper inserts the text
+ * Starts a dictation, or stops the running one. Speechless inserts the text
  * into the focused field, as it does for its own hotkey.
  */
 function toggleDictation() {
@@ -373,7 +373,7 @@ function toggleDictation() {
 
 async function performToggle() {
   const settings = await getSettings();
-  // TypeWhisper picks the workflow for the website when the dictation starts.
+  // Speechless picks the workflow for the website when the dictation starts.
   await queueContextReport();
   try {
     const status = await getDictationStatus(settings);
@@ -393,7 +393,7 @@ async function performToggle() {
   }
 }
 
-/** Follows a dictation that may also be stopped by TypeWhisper's own hotkey or overlay. */
+/** Follows a dictation that may also be stopped by Speechless's own hotkey or overlay. */
 async function watchRecording(settings) {
   for (let attempt = 0; attempt < RECORDING_POLL_LIMIT; attempt += 1) {
     await new Promise((resolve) => setTimeout(resolve, RECORDING_POLL_MS));
@@ -484,7 +484,7 @@ chrome.storage.onChanged.addListener((changes, area) => {
   if (area !== "local") return;
   if (changes.showMicButton) void syncMicButton();
   if (changes.reportContext || changes.port || changes.token) {
-    // Settings changes must reach TypeWhisper right away, not after the next refresh.
+    // Settings changes must reach Speechless right away, not after the next refresh.
     chrome.storage.session.remove("lastReport").then(queueContextReport);
   }
 });

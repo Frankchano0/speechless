@@ -248,37 +248,10 @@ struct HistoryRecordDetailView: View {
                 Divider()
             }
 
-            // Speaker detection reads History's own audio only.
-            HistorySpeakerDetectionRow(
-                record: record,
-                hasAudio: historyAudioURL != nil,
-                coordinator: coordinator,
-                onStart: { showsSpeakers = true }
-            )
-
-            if showsSpeakerTranscript {
-                SpeakerWorkspaceView(
-                    record: record,
-                    audioURL: audioURL,
-                    coordinator: coordinator,
-                    model: speakers
-                )
-            } else {
-                textSurface
-            }
-
-            if audioURL != nil {
-                SpeakerPlayerBar(
-                    model: speakers,
-                    playback: speakers.playback,
-                    title: record.appName ?? record.source.displayName,
-                    audioURL: audioURL
-                )
-            }
+            textSurface
         }
         .background(Color(nsColor: .textBackgroundColor))
         .onAppear {
-            if let audioURL { speakers.playback.load(url: audioURL) }
             revealRequestedTime()
         }
         .task(id: RecorderAudioInput(
@@ -467,15 +440,6 @@ struct HistoryRecordDetailView: View {
     /// text, and the speaker actions.
     private var headerControls: some View {
         HStack(spacing: 10) {
-            Button {
-                ServiceContainer.shared.askHistoryPanelController.show(scope: AskHistoryConversationScope([record]))
-            } label: {
-                Label(String(localized: "askHistory.askAboutRecording"), systemImage: "text.magnifyingglass")
-            }
-            .labelStyle(.iconOnly)
-            .buttonStyle(.borderless)
-            .help(String(localized: "askHistory.askAboutRecording"))
-
             ForEach(ServiceContainer.shared.moduleRegistry.contributions.recordActions) { action in
                 ModuleRecordActionButton(action: action, recordIDs: [record.id], style: .icon)
             }
@@ -492,18 +456,12 @@ struct HistoryRecordDetailView: View {
                 .help(String(localized: "Text Version"))
             }
 
-            if hasSpeakerTranscript {
+            if false {
                 Toggle(String(localized: "speakers.view.speakers"), isOn: $showsSpeakers)
                     .toggleStyle(.switch)
                     .controlSize(.small)
                     .help(String(localized: "speakers.view.toggle.help"))
 
-                SpeakerRedetectMenu(
-                    coordinator: coordinator,
-                    record: record,
-                    onDetectAgain: { pendingSpeakerCount = $0.map(SpeakerCountChoice.fixed) ?? .automatic }
-                )
-                SpeakerExportMenu(model: speakers, title: record.appName)
             }
         }
         .font(.body)

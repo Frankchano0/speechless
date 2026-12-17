@@ -78,7 +78,6 @@ struct DictionarySettingsView: View {
     @ObservedObject private var termPackRegistryService: TermPackRegistryService
     @ObservedObject private var pluginManager: PluginManager
     @ObservedObject private var trainingService = ServiceContainer.shared.dictionaryTrainingService
-    @ObservedObject private var settingsNavigation = SettingsNavigationCoordinator.shared
     @State private var expandedCorrectionGroups = Set<String>()
     @State private var isTrainingPresented = false
     @State private var isAppImportPresented = false
@@ -94,37 +93,16 @@ struct DictionarySettingsView: View {
             SettingsPageHeader(String(localized: "Dictionary"))
             Divider()
 
-            if settingsNavigation.dictionaryPart == .learning {
-                SettingsPremiumPart(
-                    backTitle: String(localized: "Dictionary"),
-                    onBack: { settingsNavigation.dictionaryPart = .dictionary }
-                ) {
-                    PremiumCorrectionLearningSettingsView(
-                        licenseService: .shared,
-                        correctionLearningService: ServiceContainer.shared.targetAppCorrectionLearningService,
-                        onManageAccess: { PremiumSettingsWindowManager.shared.present(.access) }
-                    )
-                }
-            } else {
-                dictionaryPart
-            }
+            dictionaryPart
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-        // Coming back to the page later starts on the page itself.
         .onDisappear {
-            settingsNavigation.dictionaryPart = .dictionary
             viewModel.clearTermsSettingSuggestion()
         }
     }
 
     private var dictionaryPart: some View {
         VStack(spacing: 0) {
-            #if !APPSTORE
-            PremiumActiveFeatureOverview.link(to: .correctionLearning)
-                .padding(.horizontal, SettingsLayoutMetrics.pagePadding)
-                .padding(.vertical, 12)
-            #endif
-
             dictionaryHeader
 
             if viewModel.filterTab == .termPacks {

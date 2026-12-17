@@ -1,0 +1,8 @@
+{
+  "name": "typewhisper-local-router",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13.0" },
+  "optionalDependencies": { "@modelcontextprotocol/sdk": "1.27.1" }
+}

@@ -15,7 +15,7 @@ struct WhatsNewView: View {
                     .accessibilityHidden(true)
 
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("New in TypeWhisper")
+                    Text("New in Speechless")
                         .font(.system(size: 26, weight: .bold))
                         .accessibilityAddTraits(.isHeader)
                     Text("A few improvements for your everyday dictation.")
@@ -29,11 +29,6 @@ struct WhatsNewView: View {
                     "text.book.closed",
                     title: String(localized: "Give your vocabulary a boost"),
                     detail: String(localized: "Add a term in Dictionary to enable Vocabulary Boosting for Parakeet. Term packs now use precise matching to keep everyday words intact.")
-                )
-                highlight(
-                    "calendar.badge.clock",
-                    title: String(localized: "More control over meeting recordings"),
-                    detail: String(localized: "Using automatic recording with Premium? Calendars can now ask before recording events without other attendees.")
                 )
                 highlight(
                     "square.and.arrow.down",
@@ -96,7 +91,7 @@ final class WhatsNewWindowController: NSWindowController, NSWindowDelegate {
             backing: .buffered,
             defer: false
         )
-        window.title = String(localized: "New in TypeWhisper")
+        window.title = String(localized: "New in Speechless")
         window.titleVisibility = .hidden
         window.titlebarAppearsTransparent = true
         window.isMovableByWindowBackground = true

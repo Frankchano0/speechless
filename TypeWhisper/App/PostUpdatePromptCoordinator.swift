@@ -3,8 +3,6 @@ import os
 
 enum StartupSheetRoute: String, Identifiable {
     case welcome
-    case iOSCompanion
-    case postUpdateLicensing
 
     var id: String { rawValue }
 }
@@ -50,29 +48,25 @@ final class IOSCompanionPromoCoordinator {
 
     init(
         defaults: UserDefaults = .standard,
-        campaignIdentifier: String = AppConstants.IOSCompanion.promoCampaignIdentifier
+        campaignIdentifier: String = "ios-app-store-launch-2026-09"
     ) {
         self.defaults = defaults
         self.campaignIdentifier = campaignIdentifier
     }
 
-    var shouldPresentPrompt: Bool {
-        defaults.string(forKey: UserDefaultsKeys.iOSCompanionPromoCampaign) != campaignIdentifier
-    }
+    var shouldPresentPrompt: Bool { false }
 
     func acknowledgeCurrentCampaign() {
         defaults.set(campaignIdentifier, forKey: UserDefaultsKeys.iOSCompanionPromoCampaign)
     }
 
     func requestManualPresentation() {
-        manualPresentationRequested = true
-        NotificationCenter.default.post(name: .iOSCompanionPromoRequested, object: nil)
+        // Promotions are disabled in Speechless.
     }
 
     func consumeManualPresentationRequest() -> Bool {
-        guard manualPresentationRequested else { return false }
         manualPresentationRequested = false
-        return true
+        return false
     }
 }
 
@@ -81,7 +75,6 @@ final class PostUpdatePromptCoordinator {
     nonisolated(unsafe) static var shared: PostUpdatePromptCoordinator!
 
     private let defaults: UserDefaults
-    private let licenseService: LicenseService
     private let currentReleaseFingerprint: String
     private let logger = Logger(subsystem: AppConstants.loggerSubsystem, category: "PostUpdatePromptCoordinator")
 
@@ -93,77 +86,38 @@ final class PostUpdatePromptCoordinator {
         currentReleaseFingerprint: String = AppConstants.currentReleaseFingerprint
     ) {
         self.defaults = defaults
-        self.licenseService = licenseService
+        _ = licenseService
         self.currentReleaseFingerprint = currentReleaseFingerprint
 
         bootstrapCurrentReleaseIfNeeded()
     }
 
-    var shouldPresentPrompt: Bool {
-        #if APPSTORE
-        // The App Store edition sells Premium in the app only; there is no license prompt.
-        return false
-        #else
-        guard !licenseService.isLicenseManaged else { return false }
-        guard !currentSessionDismissed else { return false }
-        guard !licenseService.needsWelcomeSheet else { return false }
-        guard !hasActiveEntitlement else { return false }
+    var shouldPresentPrompt: Bool { false }
 
-        if licenseService.requiresCommercialLicense {
-            return true
-        }
-
-        return acknowledgedReleaseFingerprint != currentReleaseFingerprint
-        #endif
-    }
-
-    var activeSheetRoute: StartupSheetRoute? {
-        shouldPresentPrompt ? .postUpdateLicensing : nil
-    }
+    var activeSheetRoute: StartupSheetRoute? { nil }
 
     func handlePersonalOSSSelection() {
-        licenseService.setUsageIntent(.personalOSS)
-        acknowledgeCurrentRelease()
-        dismissForCurrentSession()
+        // Commercial onboarding is disabled in Speechless.
     }
 
     func handleWorkUsageSelection() {
-        licenseService.setUsageIntent(.workSolo)
-        dismissForCurrentSession()
+        // Commercial onboarding is disabled in Speechless.
     }
 
     func handleExistingKeySelection() {
-        dismissForCurrentSession()
+        // Commercial onboarding is disabled in Speechless.
     }
 
     func handleSupporterSelection() {
-        dismissForCurrentSession()
+        // Commercial onboarding is disabled in Speechless.
     }
 
     func handleNotNowSelection() {
-        handleSheetDismissedWithoutExplicitAction()
+        // Commercial onboarding is disabled in Speechless.
     }
 
     func handleSheetDismissedWithoutExplicitAction() {
-        if licenseService.requiresCommercialLicense {
-            dismissForCurrentSession()
-            return
-        }
-
-        acknowledgeCurrentRelease()
-        dismissForCurrentSession()
-    }
-
-    private var hasActiveEntitlement: Bool {
-        licenseService.licenseStatus == .active || licenseService.supporterStatus == .active
-    }
-
-    private var lastSeenReleaseFingerprint: String? {
-        defaults.string(forKey: UserDefaultsKeys.lastSeenReleaseFingerprint)
-    }
-
-    private var acknowledgedReleaseFingerprint: String? {
-        defaults.string(forKey: UserDefaultsKeys.lastAcknowledgedPostUpdatePromptRelease)
+        // Commercial onboarding is disabled in Speechless.
     }
 
     private func dismissForCurrentSession() {
@@ -176,19 +130,14 @@ final class PostUpdatePromptCoordinator {
     }
 
     private func bootstrapCurrentReleaseIfNeeded() {
-        let previousRelease = lastSeenReleaseFingerprint
+        let previousRelease = defaults.string(forKey: UserDefaultsKeys.lastSeenReleaseFingerprint)
         defaults.set(currentReleaseFingerprint, forKey: UserDefaultsKeys.lastSeenReleaseFingerprint)
 
         guard previousRelease == nil else {
             return
         }
 
-        if licenseService.needsWelcomeSheet {
-            acknowledgeCurrentRelease()
-            dismissForCurrentSession()
-            logger.debug("Seeded current release for fresh install session")
-        } else {
-            logger.debug("No previous release marker found; treating as existing installation")
-        }
+        acknowledgeCurrentRelease()
+        dismissForCurrentSession()
     }
 }

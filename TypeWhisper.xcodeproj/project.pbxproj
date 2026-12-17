@@ -7,6 +7,25 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		F0F200000000000000000001 /* TencentASRPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0F100000000000000000011 /* TencentASRPlugin.swift */; };
+		F0F200000000000000000002 /* TencentASRSigning.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0F100000000000000000012 /* TencentASRSigning.swift */; };
+		F0F200000000000000000003 /* TencentASRStreaming.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0F100000000000000000013 /* TencentASRStreaming.swift */; };
+		F0F200000000000000000004 /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = F0F100000000000000000014 /* manifest.json */; };
+		F0F200000000000000000005 /* TypeWhisperPluginSDK in Frameworks */ = {isa = PBXBuildFile; productRef = F0F300000000000000000001 /* TypeWhisperPluginSDK */; };
+		F0F200000000000000000006 /* ClipboardOnlyPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0F100000000000000000021 /* ClipboardOnlyPlugin.swift */; };
+		F0F200000000000000000007 /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = F0F100000000000000000022 /* manifest.json */; };
+		F0F200000000000000000008 /* TypeWhisperPluginSDK in Frameworks */ = {isa = PBXBuildFile; productRef = F0F300000000000000000002 /* TypeWhisperPluginSDK */; };
+		F0F200000000000000000009 /* LocalEmbeddings.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0F100000000000000000031 /* LocalEmbeddings.swift */; };
+		F0F20000000000000000000A /* LocalVectorMemoryPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0F100000000000000000032 /* LocalVectorMemoryPlugin.swift */; };
+		F0F20000000000000000000B /* LocalVectorMemorySettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0F100000000000000000033 /* LocalVectorMemorySettings.swift */; };
+		F0F20000000000000000000C /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = F0F100000000000000000034 /* manifest.json */; };
+		F0F20000000000000000000D /* TypeWhisperPluginSDK in Frameworks */ = {isa = PBXBuildFile; productRef = F0F300000000000000000003 /* TypeWhisperPluginSDK */; };
+		F0F20000000000000000000E /* ForkAssets in Resources */ = {isa = PBXBuildFile; fileRef = F0F100000000000000000041 /* ForkAssets */; };
+		F0F20000000000000000000F /* Qwen3Plugin.bundle in Embed Built-In Plugins */ = {isa = PBXBuildFile; fileRef = BB00000000000000000149 /* Qwen3Plugin.bundle */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		F0F200000000000000000010 /* OpenAICompatiblePlugin.bundle in Embed Built-In Plugins */ = {isa = PBXBuildFile; fileRef = BB00000000000000000175 /* OpenAICompatiblePlugin.bundle */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		F0F200000000000000000011 /* TencentASRPlugin.bundle in Embed Built-In Plugins */ = {isa = PBXBuildFile; fileRef = F0F100000000000000000051 /* TencentASRPlugin.bundle */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		F0F200000000000000000012 /* ClipboardOnlyPlugin.bundle in Embed Built-In Plugins */ = {isa = PBXBuildFile; fileRef = F0F100000000000000000052 /* ClipboardOnlyPlugin.bundle */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		F0F200000000000000000013 /* LocalVectorMemoryPlugin.bundle in Embed Built-In Plugins */ = {isa = PBXBuildFile; fileRef = F0F100000000000000000053 /* LocalVectorMemoryPlugin.bundle */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		C527747470D5422E860F1806 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 781B2580AC4F49A8B04FA820 /* Localizable.xcstrings */; };
 		D40AE5059B084053BA4DA13B /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = DF30F4A2744C441696C486D8 /* Localizable.xcstrings */; };
 		0183D01604484B2B83D6934B /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 95C8C59013034F7C97C3F02A /* Localizable.xcstrings */; };
@@ -22,7 +41,6 @@
 		4D0D00000000000000000017 /* ModuleEngineOffers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D0D00000000000000000016 /* ModuleEngineOffers.swift */; };
 		4D0D00000000000000000015 /* ModuleTranscriptionEngineAdapterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D0D00000000000000000014 /* ModuleTranscriptionEngineAdapterTests.swift */; };
 		4D0D00000000000000000019 /* ModuleEngineOffersTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D0D00000000000000000018 /* ModuleEngineOffersTests.swift */; };
-		4D0D0000000000000000001D /* PremiumPluginDownloadTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D0D0000000000000000001C /* PremiumPluginDownloadTests.swift */; };
 		4D0D0000000000000000000D /* AppModuleCapabilities.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D0D0000000000000000000C /* AppModuleCapabilities.swift */; };
 		4D0D0000000000000000000F /* ModuleContributionViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D0D0000000000000000000E /* ModuleContributionViews.swift */; };
 		4D0D00000000000000000011 /* ModuleHostTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D0D00000000000000000010 /* ModuleHostTests.swift */; };
@@ -45,14 +63,6 @@
 		445C51F3B2364A23B6B09286 /* AppVocabularyImportViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCA27EE9C88045C584659C35 /* AppVocabularyImportViewModel.swift */; };
 		F071F44ACE124F73AE0C3780 /* WisprFlowImportReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 712206232DC54730919D4B8B /* WisprFlowImportReader.swift */; };
 		B0F883B27D6D4FC79A77FA04 /* AppVocabularyImport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6170B5151C7445F8B49A60B8 /* AppVocabularyImport.swift */; };
-		1C1000000000000000000001 /* PremiumICloudBridgeClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C1000000000000000000011 /* PremiumICloudBridgeClient.swift */; };
-		1C1000000000000000000002 /* PremiumICloudBridgeShared.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C1000000000000000000012 /* PremiumICloudBridgeShared.swift */; };
-		A5C0FFEE0000000000000011 /* SharedAPIKeyKeychain.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5C0FFEE0000000000000001 /* SharedAPIKeyKeychain.swift */; };
-		1C1000000000000000000003 /* PremiumICloudBridgeShared.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C1000000000000000000012 /* PremiumICloudBridgeShared.swift */; };
-		A5C0FFEE0000000000000012 /* SharedAPIKeyKeychain.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5C0FFEE0000000000000001 /* SharedAPIKeyKeychain.swift */; };
-		1C1000000000000000000004 /* PremiumICloudBridgeService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C1000000000000000000013 /* PremiumICloudBridgeService.swift */; };
-		1C1000000000000000000005 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C1000000000000000000014 /* main.swift */; };
-		1C1000000000000000000006 /* TypeWhisperICloudBridge.xpc in Embed XPC Services */ = {isa = PBXBuildFile; fileRef = 1C1000000000000000000018 /* TypeWhisperICloudBridge.xpc */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		CA1E00000000000000000001 /* CalendarMeetingAutomationModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA1F00000000000000000001 /* CalendarMeetingAutomationModels.swift */; };
 		CA1E00000000000000000002 /* MeetingLinkParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA1F00000000000000000002 /* MeetingLinkParser.swift */; };
 		CA1E00000000000000000003 /* BrowserURLResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA1F00000000000000000003 /* BrowserURLResolver.swift */; };
@@ -76,10 +86,8 @@
 		CA2E00000000000000000007 /* CalendarMeetingNotificationServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA2F00000000000000000007 /* CalendarMeetingNotificationServiceTests.swift */; };
 		CA2E00000000000000000008 /* CalendarMeetingRecordingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA2F00000000000000000008 /* CalendarMeetingRecordingTests.swift */; };
 		CA2E00000000000000000009 /* MeetingAutomationCountdownIndicatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA2F00000000000000000009 /* MeetingAutomationCountdownIndicatorTests.swift */; };
-		CA2E0000000000000000000A /* PremiumSettingsViewTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA2F0000000000000000000A /* PremiumSettingsViewTests.swift */; };
 		CA3E00000000000000000001 /* PremiumFeatureOverview.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA3F00000000000000000001 /* PremiumFeatureOverview.swift */; };
 		CA3E00000000000000000002 /* PremiumSettingsWindowManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA3F00000000000000000002 /* PremiumSettingsWindowManager.swift */; };
-		CA3E00000000000000000003 /* PremiumSettingsWindowManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA3F00000000000000000003 /* PremiumSettingsWindowManagerTests.swift */; };
 		AA9400000000000000000001 /* SettingsVisualComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB9400000000000000000001 /* SettingsVisualComponents.swift */; };
 		1834537D0CCC21190DB68EBD /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D8AA5F3DBFD9010D09311C40 /* Cocoa.framework */; };
 		1E6EDB8B0D1573A05A610078 /* PluginManifestValidationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDF548E65340A17A3A16590B /* PluginManifestValidationTests.swift */; };
@@ -91,7 +99,6 @@
 		0B58B3B8ACBA76118C3B54C2 /* ModelManagerRestoreAfterAutoUnloadTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3B9EC248517FD4849BEF54D /* ModelManagerRestoreAfterAutoUnloadTests.swift */; };
 		C42900000000000000000003 /* LiveTranscriptPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB00000000000000000216 /* LiveTranscriptPlugin.swift */; };
 		204C804898EAE1127B62EC98 /* TestSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = E808D246301E36546EEB811F /* TestSupport.swift */; };
-		A1F000000000000000000102 /* PostUpdatePromptCoordinatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1F000000000000000000101 /* PostUpdatePromptCoordinatorTests.swift */; };
 		A11800000000000000000005 /* WhatsNewCoordinatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11800000000000000000006 /* WhatsNewCoordinatorTests.swift */; };
 		A17210000000000000000001 /* AppDelegateLifecycleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A17210000000000000000002 /* AppDelegateLifecycleTests.swift */; };
 		A1C0DE000000000000001307 /* ManagedPolicyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE000000000000001308 /* ManagedPolicyTests.swift */; };
@@ -351,7 +358,6 @@
 		CF7F5CBF7EF922A33274D889 /* VoiceProfileStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB7BA2F1E6B31930B232DF80 /* VoiceProfileStore.swift */; };
 		42969572CC898F814DC2CC92 /* SpeakerPlaybackController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA25CFE76E45EA9092FAAC /* SpeakerPlaybackController.swift */; };
 		AA00000000000000000051 /* GeneralSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB00000000000000000051 /* GeneralSettingsView.swift */; };
-		A5C0FFEE0000000000000015 /* APIKeySyncSettingsSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5C0FFEE0000000000000004 /* APIKeySyncSettingsSection.swift */; };
 		AA000000000000000A1236F2 /* AppearanceSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000000000000000A1236F2 /* AppearanceSettingsView.swift */; };
 		A40800000000000000000001 /* LanguageSelectionEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = B40800000000000000000001 /* LanguageSelectionEditor.swift */; };
 		AA00000000000000000052 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = BB00000000000000000052 /* Localizable.xcstrings */; };
@@ -375,8 +381,6 @@
 		AA16570000000000000001 /* AppLanguageText.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB16570000000000000001 /* AppLanguageText.swift */; };
 		AA13320000000000000001 /* SetupWizardEngineRecommendation.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB13320000000000000001 /* SetupWizardEngineRecommendation.swift */; };
 		AA16570000000000000002 /* InstalledAppsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB16570000000000000002 /* InstalledAppsViewModel.swift */; };
-		AA00000000000000000070 /* UpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB00000000000000000070 /* UpdateChecker.swift */; };
-		AA00000000000000000071 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = PP00000000000000000004 /* Sparkle */; settings = {ATTRIBUTES = (Weak, ); }; };
 		AA00000000000000000072 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BB00000000000000000072 /* Assets.xcassets */; };
 		AA00000000000000000073 /* TranslationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB00000000000000000073 /* TranslationService.swift */; };
 		AA00000000000000000074 /* AudioDuckingService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB00000000000000000074 /* AudioDuckingService.swift */; };
@@ -396,8 +400,6 @@
 		C1F000000000000000000012 /* TypeWhisperUserDataSyncStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1F000000000000000000003 /* TypeWhisperUserDataSyncStore.swift */; };
 		C1F000000000000000000013 /* CloudFolderSyncEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1F000000000000000000004 /* CloudFolderSyncEngine.swift */; };
 		C1F000000000000000000014 /* CloudFolderSyncSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1F000000000000000000005 /* CloudFolderSyncSettingsView.swift */; };
-		C1F000000000000000000015 /* CloudFolderSyncTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1F000000000000000000006 /* CloudFolderSyncTests.swift */; };
-		A5C0FFEE0000000000000016 /* APIKeySyncTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5C0FFEE0000000000000005 /* APIKeySyncTests.swift */; };
 		C1F000000000000000000016 /* UserDataSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1F000000000000000000007 /* UserDataSync.swift */; };
 		C1F000000000000000000017 /* PremiumSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1F000000000000000000008 /* PremiumSettingsView.swift */; };
 		D83600000000000000000001 /* HistoryUserDataSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = E83600000000000000000001 /* HistoryUserDataSync.swift */; };
@@ -836,13 +838,6 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		1C1000000000000000000044 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = EE00000000000000000001 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 1C1000000000000000000040;
-			remoteInfo = TypeWhisperICloudBridge;
-		};
 		57FEFF69CD7DAE99D665A583 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = EE00000000000000000001 /* Project object */;
@@ -885,6 +880,41 @@
 			remoteGlobalIDString = DD00000000000000000012;
 			remoteInfo = SpeechAnalyzerPlugin;
 		};
+		F0F400000000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = EE00000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F0F500000000000000000001;
+			remoteInfo = TencentASRPlugin;
+		};
+		F0F400000000000000000002 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = EE00000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F0F500000000000000000002;
+			remoteInfo = ClipboardOnlyPlugin;
+		};
+		F0F400000000000000000003 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = EE00000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F0F500000000000000000003;
+			remoteInfo = LocalVectorMemoryPlugin;
+		};
+		F0F400000000000000000004 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = EE00000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DD00000000000000000009;
+			remoteInfo = Qwen3Plugin;
+		};
+		F0F400000000000000000005 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = EE00000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DD00000000000000000013;
+			remoteInfo = OpenAICompatiblePlugin;
+		};
 		BD8BF8C00922115276D97966 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = EE00000000000000000001 /* Project object */;
@@ -895,17 +925,6 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
-		1C1000000000000000000030 /* Embed XPC Services */ = {
-			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
-			dstPath = "$(CONTENTS_FOLDER_PATH)/XPCServices";
-			dstSubfolderSpec = 16;
-			files = (
-				1C1000000000000000000006 /* TypeWhisperICloudBridge.xpc in Embed XPC Services */,
-			);
-			name = "Embed XPC Services";
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		FF00000000000000000004 /* CopyFiles */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
@@ -949,6 +968,11 @@
 			files = (
 				5E7A00000000000000000001 /* SpeechAnalyzerPlugin.bundle in Embed Built-In Plugins */,
 				6CB202A0A4799036AF9067A7 /* SpeakerDiarizationPlugin.bundle in Embed Built-In Plugins */,
+				F0F20000000000000000000F /* Qwen3Plugin.bundle in Embed Built-In Plugins */,
+				F0F200000000000000000010 /* OpenAICompatiblePlugin.bundle in Embed Built-In Plugins */,
+				F0F200000000000000000011 /* TencentASRPlugin.bundle in Embed Built-In Plugins */,
+				F0F200000000000000000012 /* ClipboardOnlyPlugin.bundle in Embed Built-In Plugins */,
+				F0F200000000000000000013 /* LocalVectorMemoryPlugin.bundle in Embed Built-In Plugins */,
 			);
 			name = "Embed Built-In Plugins";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -956,6 +980,20 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		F0F100000000000000000011 /* TencentASRPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TencentASRPlugin.swift; sourceTree = "<group>"; };
+		F0F100000000000000000012 /* TencentASRSigning.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TencentASRSigning.swift; sourceTree = "<group>"; };
+		F0F100000000000000000013 /* TencentASRStreaming.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TencentASRStreaming.swift; sourceTree = "<group>"; };
+		F0F100000000000000000014 /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = manifest.json; sourceTree = "<group>"; };
+		F0F100000000000000000021 /* ClipboardOnlyPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipboardOnlyPlugin.swift; sourceTree = "<group>"; };
+		F0F100000000000000000022 /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = manifest.json; sourceTree = "<group>"; };
+		F0F100000000000000000031 /* LocalEmbeddings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalEmbeddings.swift; sourceTree = "<group>"; };
+		F0F100000000000000000032 /* LocalVectorMemoryPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalVectorMemoryPlugin.swift; sourceTree = "<group>"; };
+		F0F100000000000000000033 /* LocalVectorMemorySettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalVectorMemorySettings.swift; sourceTree = "<group>"; };
+		F0F100000000000000000034 /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = manifest.json; sourceTree = "<group>"; };
+		F0F100000000000000000041 /* ForkAssets */ = {isa = PBXFileReference; lastKnownFileType = folder; path = ForkAssets; sourceTree = "<group>"; };
+		F0F100000000000000000051 /* TencentASRPlugin.bundle */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TencentASRPlugin.bundle; sourceTree = BUILT_PRODUCTS_DIR; };
+		F0F100000000000000000052 /* ClipboardOnlyPlugin.bundle */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ClipboardOnlyPlugin.bundle; sourceTree = BUILT_PRODUCTS_DIR; };
+		F0F100000000000000000053 /* LocalVectorMemoryPlugin.bundle */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LocalVectorMemoryPlugin.bundle; sourceTree = BUILT_PRODUCTS_DIR; };
 		781B2580AC4F49A8B04FA820 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		DF30F4A2744C441696C486D8 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		95C8C59013034F7C97C3F02A /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
@@ -990,14 +1028,6 @@
 		FCA27EE9C88045C584659C35 /* AppVocabularyImportViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppVocabularyImportViewModel.swift; sourceTree = "<group>"; };
 		712206232DC54730919D4B8B /* WisprFlowImportReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WisprFlowImportReader.swift; sourceTree = "<group>"; };
 		6170B5151C7445F8B49A60B8 /* AppVocabularyImport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppVocabularyImport.swift; sourceTree = "<group>"; };
-		1C1000000000000000000011 /* PremiumICloudBridgeClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PremiumICloudBridgeClient.swift; sourceTree = "<group>"; };
-		1C1000000000000000000012 /* PremiumICloudBridgeShared.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PremiumICloudBridgeShared.swift; sourceTree = "<group>"; };
-		A5C0FFEE0000000000000001 /* SharedAPIKeyKeychain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedAPIKeyKeychain.swift; sourceTree = "<group>"; };
-		1C1000000000000000000013 /* PremiumICloudBridgeService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PremiumICloudBridgeService.swift; sourceTree = "<group>"; };
-		1C1000000000000000000014 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
-		1C1000000000000000000015 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		1C1000000000000000000016 /* TypeWhisperICloudBridge.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = TypeWhisperICloudBridge.entitlements; sourceTree = "<group>"; };
-		1C1000000000000000000018 /* TypeWhisperICloudBridge.xpc */ = {isa = PBXFileReference; explicitFileType = "wrapper.xpc-service"; includeInIndex = 0; path = TypeWhisperICloudBridge.xpc; sourceTree = BUILT_PRODUCTS_DIR; };
 		CA1F00000000000000000001 /* CalendarMeetingAutomationModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarMeetingAutomationModels.swift; sourceTree = "<group>"; };
 		CA1F00000000000000000002 /* MeetingLinkParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingLinkParser.swift; sourceTree = "<group>"; };
 		CA1F00000000000000000003 /* BrowserURLResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowserURLResolver.swift; sourceTree = "<group>"; };
@@ -1127,7 +1157,6 @@
 		BB00000000000000000355 /* PostUpdateLicensePromptView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostUpdateLicensePromptView.swift; sourceTree = "<group>"; };
 		1F0550000000000000000011 /* IOSCompanionPromoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IOSCompanionPromoView.swift; sourceTree = "<group>"; };
 		A11800000000000000000004 /* WhatsNewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhatsNewView.swift; sourceTree = "<group>"; };
-		1F0550000000000000000012 /* ios-companion-promo.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = "ios-companion-promo.mp4"; sourceTree = "<group>"; };
 		BB00000000000000000356 /* Workflow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Workflow.swift; sourceTree = "<group>"; };
 		BB00000000000000000357 /* WorkflowService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkflowService.swift; sourceTree = "<group>"; };
 		BB00000000000000000359 /* WorkflowsSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkflowsSettingsView.swift; sourceTree = "<group>"; };
@@ -1187,7 +1216,6 @@
 		DB7BA2F1E6B31930B232DF80 /* VoiceProfileStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceProfileStore.swift; sourceTree = "<group>"; };
 		22EA25CFE76E45EA9092FAAC /* SpeakerPlaybackController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeakerPlaybackController.swift; sourceTree = "<group>"; };
 		BB00000000000000000051 /* GeneralSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeneralSettingsView.swift; sourceTree = "<group>"; };
-		A5C0FFEE0000000000000004 /* APIKeySyncSettingsSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIKeySyncSettingsSection.swift; sourceTree = "<group>"; };
 		BB000000000000000A1236F2 /* AppearanceSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppearanceSettingsView.swift; sourceTree = "<group>"; };
 		B40800000000000000000001 /* LanguageSelectionEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageSelectionEditor.swift; sourceTree = "<group>"; };
 		BB00000000000000000052 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
@@ -1217,7 +1245,6 @@
 		BB13320000000000000001 /* SetupWizardEngineRecommendation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupWizardEngineRecommendation.swift; sourceTree = "<group>"; };
 		BB16570000000000000002 /* InstalledAppsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstalledAppsViewModel.swift; sourceTree = "<group>"; };
 		BB00000000000000000363 /* VisualShortcutKeyboardModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisualShortcutKeyboardModel.swift; sourceTree = "<group>"; };
-		BB00000000000000000070 /* UpdateChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateChecker.swift; sourceTree = "<group>"; };
 		BB00000000000000000072 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		BB00000000000000000073 /* TranslationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranslationService.swift; sourceTree = "<group>"; };
 		BB00000000000000000074 /* AudioDuckingService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioDuckingService.swift; sourceTree = "<group>"; };
@@ -1747,13 +1774,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		1C1000000000000000000032 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		A5DCBFE5A7ECF9AFC7B5EA6D /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -1774,7 +1794,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				AA00000000000000000071 /* Sparkle in Frameworks */,
 				AA00000000000000000128 /* TypeWhisperPluginSDK in Frameworks */,
 				AA00000000000000000286 /* MediaRemoteAdapter in Frameworks */,
 				4D0D00000000000000000005 /* TypeWhisperModuleKit in Frameworks */,
@@ -2284,6 +2303,30 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		F0F600000000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F0F200000000000000000005 /* TypeWhisperPluginSDK in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F0F600000000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F0F200000000000000000008 /* TypeWhisperPluginSDK in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F0F600000000000000000003 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F0F20000000000000000000D /* TypeWhisperPluginSDK in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		5B81D548A60D47F789F6E9E4 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -2297,6 +2340,40 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		F0F100000000000000000010 /* TencentASRPlugin */ = {
+			isa = PBXGroup;
+			children = (
+				F0F100000000000000000011 /* TencentASRPlugin.swift */,
+				F0F100000000000000000012 /* TencentASRSigning.swift */,
+				F0F100000000000000000013 /* TencentASRStreaming.swift */,
+				F0F100000000000000000014 /* manifest.json */,
+			);
+			name = TencentASRPlugin;
+			path = TypeWhisperPluginSDK/Plugins/TencentASRPlugin;
+			sourceTree = "<group>";
+		};
+		F0F100000000000000000020 /* ClipboardOnlyPlugin */ = {
+			isa = PBXGroup;
+			children = (
+				F0F100000000000000000021 /* ClipboardOnlyPlugin.swift */,
+				F0F100000000000000000022 /* manifest.json */,
+			);
+			name = ClipboardOnlyPlugin;
+			path = TypeWhisperPluginSDK/Plugins/ClipboardOnlyPlugin;
+			sourceTree = "<group>";
+		};
+		F0F100000000000000000030 /* LocalVectorMemoryPlugin */ = {
+			isa = PBXGroup;
+			children = (
+				F0F100000000000000000031 /* LocalEmbeddings.swift */,
+				F0F100000000000000000032 /* LocalVectorMemoryPlugin.swift */,
+				F0F100000000000000000033 /* LocalVectorMemorySettings.swift */,
+				F0F100000000000000000034 /* manifest.json */,
+			);
+			name = LocalVectorMemoryPlugin;
+			path = TypeWhisperPluginSDK/Plugins/LocalVectorMemoryPlugin;
+			sourceTree = "<group>";
+		};
 		6A6A0000000000000000000F /* GigaAMPlugin */ = {
 			isa = PBXGroup;
 			children = (
@@ -2342,7 +2419,6 @@
 			children = (
 				BB00000000000000000194 /* CodeSigning.xcconfig */,
 				CC00000000000000000002 /* TypeWhisper */,
-				1C1000000000000000000020 /* TypeWhisperICloudBridge */,
 				CC00000000000000000013 /* typewhisper-cli */,
 				CC00000000000000000015 /* WebhookPlugin */,
 				CC00000000000000000016 /* GroqPlugin */,
@@ -2358,6 +2434,9 @@
 				LCPP00000000000000000050 /* LlamaCppPlugin */,
 				CC00000000000000000023 /* SpeechAnalyzerPlugin */,
 				3DF4EBC2BA025A886E81C387 /* SpeakerDiarizationPlugin */,
+				F0F100000000000000000010 /* TencentASRPlugin */,
+				F0F100000000000000000020 /* ClipboardOnlyPlugin */,
+				F0F100000000000000000030 /* LocalVectorMemoryPlugin */,
 				CC00000000000000000024 /* OpenAICompatiblePlugin */,
 				CC00000000000000000027 /* VoxtralPlugin */,
 				CC00000000000000000028 /* DeepgramPlugin */,
@@ -2435,7 +2514,6 @@
 				BB00000000000000000001 /* TypeWhisperApp.swift */,
 				BB00000000000000000352 /* TypeWhisper-Bridging-Header.h */,
 				BB00000000000000000002 /* ServiceContainer.swift */,
-				BB00000000000000000070 /* UpdateChecker.swift */,
 				BB00000000000000000119 /* UserDefaultsKeys.swift */,
 				BB00000000000000000147 /* AppConstants.swift */,
 				BB00000000000000000353 /* PostUpdatePromptCoordinator.swift */,
@@ -2626,7 +2704,6 @@
 				C1F000000000000000000003 /* TypeWhisperUserDataSyncStore.swift */,
 				C1F000000000000000000004 /* CloudFolderSyncEngine.swift */,
 				C1F000000000000000000005 /* CloudFolderSyncSettingsView.swift */,
-				1C1000000000000000000011 /* PremiumICloudBridgeClient.swift */,
 			);
 			path = Sync;
 			sourceTree = "<group>";
@@ -2694,7 +2771,6 @@
 				BB7E11000000000000000005 /* RemoteLinkSettingsView.swift */,
 				80D4B3EC073903070769CBC4 /* BackupRestoreSheets.swift */,
 				BB00000000000000000051 /* GeneralSettingsView.swift */,
-				A5C0FFEE0000000000000004 /* APIKeySyncSettingsSection.swift */,
 				BB000000000000000A1236F2 /* AppearanceSettingsView.swift */,
 				BB00000000000000000340 /* SpokenPunctuationSettingsSection.swift */,
 				B40800000000000000000001 /* LanguageSelectionEditor.swift */,
@@ -2760,7 +2836,8 @@
 				BB00000000000000000339 /* it.json */,
 				BB00000000000000000341 /* ja.json */,
 				BB00000000000000000072 /* Assets.xcassets */,
-				1F0550000000000000000012 /* ios-companion-promo.mp4 */,
+				1F0550000000000000012 /* ios-companion-promo.mp4 */,
+				F0F100000000000000000041 /* ForkAssets */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -3632,7 +3709,6 @@
 			children = (
 				DD00000000000000000098 /* typewhisper-cli */,
 				DD00000000000000000099 /* TypeWhisper.app */,
-				1C1000000000000000000018 /* TypeWhisperICloudBridge.xpc */,
 				BB00000000000000000133 /* WebhookPlugin.bundle */,
 				BB00000000000000000134 /* GroqPlugin.bundle */,
 				BB00000000000000000135 /* OpenAIPlugin.bundle */,
@@ -3647,6 +3723,9 @@
 				LCPP00000000000000000010 /* LlamaCppPlugin.bundle */,
 				BB00000000000000000159 /* SpeechAnalyzerPlugin.bundle */,
 				8418AAA27B2D8C818BCF5019 /* SpeakerDiarizationPlugin.bundle */,
+				F0F100000000000000000051 /* TencentASRPlugin.bundle */,
+				F0F100000000000000000052 /* ClipboardOnlyPlugin.bundle */,
+				F0F100000000000000000053 /* LocalVectorMemoryPlugin.bundle */,
 				BB00000000000000000175 /* OpenAICompatiblePlugin.bundle */,
 				BB00000000000000000190 /* VoxtralPlugin.bundle */,
 				BB00000000000000000199 /* DeepgramPlugin.bundle */,
@@ -3698,19 +3777,6 @@
 				E6F8E5940EF4832A7B8D735D /* TypeWhisperTests.xctest */,
 			);
 			name = Products;
-			sourceTree = "<group>";
-		};
-		1C1000000000000000000020 /* TypeWhisperICloudBridge */ = {
-			isa = PBXGroup;
-			children = (
-				1C1000000000000000000012 /* PremiumICloudBridgeShared.swift */,
-				A5C0FFEE0000000000000001 /* SharedAPIKeyKeychain.swift */,
-				1C1000000000000000000013 /* PremiumICloudBridgeService.swift */,
-				1C1000000000000000000014 /* main.swift */,
-				1C1000000000000000000015 /* Info.plist */,
-				1C1000000000000000000016 /* TypeWhisperICloudBridge.entitlements */,
-			);
-			path = TypeWhisperICloudBridge;
 			sourceTree = "<group>";
 		};
 		D310CE5CC61C8F01487BBDF4 /* TypeWhisperTests */ = {
@@ -3918,7 +3984,6 @@
 				FF00000000000000000036 /* Embed Frameworks */,
 				FF00000000000000000081 /* Embed App Extensions */,
 				5E7A00000000000000000002 /* Embed Built-In Plugins */,
-				1C1000000000000000000030 /* Embed XPC Services */,
 			);
 			buildRules = (
 			);
@@ -3929,11 +3994,14 @@
 				5AF000000000000000000060 /* PBXTargetDependency */,
 				5E7A00000000000000000004 /* PBXTargetDependency */,
 				C2AF9B8B174BB5B9D6858EF4 /* PBXTargetDependency */,
-				1C1000000000000000000045 /* PBXTargetDependency */,
+				F0FA00000000000000000001 /* PBXTargetDependency */,
+				F0FA00000000000000000002 /* PBXTargetDependency */,
+				F0FA00000000000000000003 /* PBXTargetDependency */,
+				F0FA00000000000000000004 /* PBXTargetDependency */,
+				F0FA00000000000000000005 /* PBXTargetDependency */,
 			);
 			name = TypeWhisper;
 			packageProductDependencies = (
-				PP00000000000000000004 /* Sparkle */,
 				PP00000000000000000005 /* TypeWhisperPluginSDK */,
 				PP00000000000000000040 /* MediaRemoteAdapter */,
 				4D0D00000000000000000003 /* TypeWhisperModuleKit */,
@@ -3942,23 +4010,6 @@
 			productName = TypeWhisper;
 			productReference = DD00000000000000000099 /* TypeWhisper.app */;
 			productType = "com.apple.product-type.application";
-		};
-		1C1000000000000000000040 /* TypeWhisperICloudBridge */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 1C1000000000000000000043 /* Build configuration list for PBXNativeTarget "TypeWhisperICloudBridge" */;
-			buildPhases = (
-				1C1000000000000000000031 /* Sources */,
-				1C1000000000000000000032 /* Frameworks */,
-				1C1000000000000000000033 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-			);
-			name = TypeWhisperICloudBridge;
-			productName = TypeWhisperICloudBridge;
-			productReference = 1C1000000000000000000018 /* TypeWhisperICloudBridge.xpc */;
-			productType = "com.apple.product-type.xpc-service";
 		};
 		DD00000000000000000002 /* typewhisper-cli */ = {
 			isa = PBXNativeTarget;
@@ -4222,6 +4273,66 @@
 			);
 			productName = CohereLocalPlugin;
 			productReference = C0E300000000000000000010 /* CohereLocalPlugin.bundle */;
+			productType = "com.apple.product-type.bundle";
+		};
+		F0F500000000000000000001 /* TencentASRPlugin */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F0F700000000000000000001 /* Build configuration list for PBXNativeTarget "TencentASRPlugin" */;
+			buildPhases = (
+				F0F800000000000000000001 /* Sources */,
+				F0F600000000000000000001 /* Frameworks */,
+				F0F900000000000000000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TencentASRPlugin;
+			packageProductDependencies = (
+				F0F300000000000000000001 /* TypeWhisperPluginSDK */,
+			);
+			productName = TencentASRPlugin;
+			productReference = F0F100000000000000000051 /* TencentASRPlugin.bundle */;
+			productType = "com.apple.product-type.bundle";
+		};
+		F0F500000000000000000002 /* ClipboardOnlyPlugin */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F0F700000000000000000002 /* Build configuration list for PBXNativeTarget "ClipboardOnlyPlugin" */;
+			buildPhases = (
+				F0F800000000000000000002 /* Sources */,
+				F0F600000000000000000002 /* Frameworks */,
+				F0F900000000000000000002 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ClipboardOnlyPlugin;
+			packageProductDependencies = (
+				F0F300000000000000000002 /* TypeWhisperPluginSDK */,
+			);
+			productName = ClipboardOnlyPlugin;
+			productReference = F0F100000000000000000052 /* ClipboardOnlyPlugin.bundle */;
+			productType = "com.apple.product-type.bundle";
+		};
+		F0F500000000000000000003 /* LocalVectorMemoryPlugin */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F0F700000000000000000003 /* Build configuration list for PBXNativeTarget "LocalVectorMemoryPlugin" */;
+			buildPhases = (
+				F0F800000000000000000003 /* Sources */,
+				F0F600000000000000000003 /* Frameworks */,
+				F0F900000000000000000003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = LocalVectorMemoryPlugin;
+			packageProductDependencies = (
+				F0F300000000000000000003 /* TypeWhisperPluginSDK */,
+			);
+			productName = LocalVectorMemoryPlugin;
+			productReference = F0F100000000000000000053 /* LocalVectorMemoryPlugin.bundle */;
 			productType = "com.apple.product-type.bundle";
 		};
 		DD00000000000000000012 /* SpeechAnalyzerPlugin */ = {
@@ -5217,9 +5328,6 @@
 				LastSwiftUpdateCheck = 2620;
 				LastUpgradeCheck = 2620;
 				TargetAttributes = {
-					1C1000000000000000000040 = {
-						CreatedOnToolsVersion = 26.0;
-					};
 					DD00000000000000000001 = {
 						CreatedOnToolsVersion = 16.0;
 					};
@@ -5256,7 +5364,6 @@
 			mainGroup = CC00000000000000000001;
 			packageReferences = (
 				RR00000000000000000001 /* XCRemoteSwiftPackageReference "WhisperKit" */,
-				RR00000000000000000004 /* XCRemoteSwiftPackageReference "Sparkle" */,
 				RR00000000000000000005 /* XCLocalSwiftPackageReference "TypeWhisperPluginSDK" */,
 				4D0D00000000000000000001 /* XCLocalSwiftPackageReference "Packages/TypeWhisperModuleKit" */,
 				4D0D00000000000000000002 /* XCLocalSwiftPackageReference "Packages/TypeWhisperModules" */,
@@ -5273,7 +5380,6 @@
 			projectRoot = "";
 			targets = (
 				DD00000000000000000001 /* TypeWhisper */,
-				1C1000000000000000000040 /* TypeWhisperICloudBridge */,
 				DD00000000000000000002 /* typewhisper-cli */,
 				DD00000000000000000003 /* WebhookPlugin */,
 				DD00000000000000000004 /* GroqPlugin */,
@@ -5338,11 +5444,38 @@
 				5AF000000000000000000050 /* TypeWhisperSafariExtension */,
 				40F22D3F350BA09ADEFBD2CB /* TypeWhisperTests */,
 				F3E17BDD5CED7E75F4153E95 /* GoogleCloudSTTPlugin */,
+				F0F500000000000000000001 /* TencentASRPlugin */,
+				F0F500000000000000000002 /* ClipboardOnlyPlugin */,
+				F0F500000000000000000003 /* LocalVectorMemoryPlugin */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		F0F900000000000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F0F200000000000000000004 /* manifest.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F0F900000000000000000002 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F0F200000000000000000007 /* manifest.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F0F900000000000000000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F0F20000000000000000000C /* manifest.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		6A6A00000000000000000013 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -5352,13 +5485,6 @@
 				6A6A00000000000000000005 /* gigaam_v3_preprocessor.onnx in Resources */,
 				6A6A0000000000000000001B /* THIRD_PARTY_LICENSE.txt in Resources */,
 				6A6A0000000000000000001D /* sber.svg in Resources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		1C1000000000000000000033 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -5383,7 +5509,7 @@
 				AA00000000000000000088 /* transcription_success.wav in Resources */,
 				AA00000000000000000089 /* error.wav in Resources */,
 				AA00000000000000000108 /* PrivacyInfo.xcprivacy in Resources */,
-				1F0550000000000000000002 /* ios-companion-promo.mp4 in Resources */,
+				F0F20000000000000000000E /* ForkAssets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -5955,23 +6081,40 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		F0F800000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F0F200000000000000000001 /* TencentASRPlugin.swift in Sources */,
+				F0F200000000000000000002 /* TencentASRSigning.swift in Sources */,
+				F0F200000000000000000003 /* TencentASRStreaming.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F0F800000000000000000002 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F0F200000000000000000006 /* ClipboardOnlyPlugin.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F0F800000000000000000003 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F0F200000000000000000009 /* LocalEmbeddings.swift in Sources */,
+				F0F20000000000000000000A /* LocalVectorMemoryPlugin.swift in Sources */,
+				F0F20000000000000000000B /* LocalVectorMemorySettings.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		6A6A00000000000000000011 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 				6A6A00000000000000000001 /* GigaAMPlugin.swift in Sources */,
 				6A6A00000000000000000002 /* GigaAMRuntime.swift in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		1C1000000000000000000031 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				1C1000000000000000000003 /* PremiumICloudBridgeShared.swift in Sources */,
-				A5C0FFEE0000000000000012 /* SharedAPIKeyKeychain.swift in Sources */,
-				1C1000000000000000000004 /* PremiumICloudBridgeService.swift in Sources */,
-				1C1000000000000000000005 /* main.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -5989,8 +6132,6 @@
 				CA2E00000000000000000007 /* CalendarMeetingNotificationServiceTests.swift in Sources */,
 				CA2E00000000000000000008 /* CalendarMeetingRecordingTests.swift in Sources */,
 				CA2E00000000000000000009 /* MeetingAutomationCountdownIndicatorTests.swift in Sources */,
-				CA2E0000000000000000000A /* PremiumSettingsViewTests.swift in Sources */,
-				CA3E00000000000000000003 /* PremiumSettingsWindowManagerTests.swift in Sources */,
 				7EC0EFA7DA6597CAEA640448 /* TypeWhisperIntegrationTests.swift in Sources */,
 				24FFE19AC026C48AE32BCD7C /* AppFormatterServiceTests.swift in Sources */,
 				8E4B0A32C5D96F7B1E203C4D /* LivePreviewEngineResolutionTests.swift in Sources */,
@@ -6006,8 +6147,6 @@
 				24FFE19AC026C48AE32BCD7F /* PunctuationRulesLoaderTests.swift in Sources */,
 				24FFE19AC026C48AE32BCD80 /* PunctuationStrategyResolverTests.swift in Sources */,
 				7DADCC6E1AEA99CA48F83F50 /* CLISupportTests.swift in Sources */,
-				C1F000000000000000000015 /* CloudFolderSyncTests.swift in Sources */,
-				A5C0FFEE0000000000000016 /* APIKeySyncTests.swift in Sources */,
 				A40500000000000000000101 /* CLIClient.swift in Sources */,
 				2F4D6A8B0C1E3F5A7B9D2C4E /* DictationViewModelIndicatorSettingsTests.swift in Sources */,
 				A17C69E6B6A43880D94B24FF /* DictationQuickSelectionTests.swift in Sources */,
@@ -6043,7 +6182,6 @@
 				4D0D0000000000000000000B /* ModuleRegistryTests.swift in Sources */,
 				4D0D00000000000000000015 /* ModuleTranscriptionEngineAdapterTests.swift in Sources */,
 				4D0D00000000000000000019 /* ModuleEngineOffersTests.swift in Sources */,
-				4D0D0000000000000000001D /* PremiumPluginDownloadTests.swift in Sources */,
 				4D0D00000000000000000011 /* ModuleHostTests.swift in Sources */,
 				AA4A5C000000000000000009 /* HistoryRetrievalTests.swift in Sources */,
 				AA4A5C00000000000000000D /* AskHistoryAnswerTests.swift in Sources */,
@@ -6068,7 +6206,6 @@
 				C10200000000000000000005 /* LastDictationCorrectionHandlerTests.swift in Sources */,
 				A91F00000000000000000006 /* PromptPaletteControllerTests.swift in Sources */,
 				A91F00000000000000000004 /* RecentTranscriptionStoreTests.swift in Sources */,
-				A1F000000000000000000102 /* PostUpdatePromptCoordinatorTests.swift in Sources */,
 				A11800000000000000000005 /* WhatsNewCoordinatorTests.swift in Sources */,
 				A17210000000000000000001 /* AppDelegateLifecycleTests.swift in Sources */,
 				A1C0DE000000000000001307 /* ManagedPolicyTests.swift in Sources */,
@@ -6265,7 +6402,6 @@
 				AA00000000000000000284 /* TermPackRegistryService.swift in Sources */,
 				A8070000000000000000A004 /* LocalTermPackStore.swift in Sources */,
 				AA00000000000000000051 /* GeneralSettingsView.swift in Sources */,
-				A5C0FFEE0000000000000015 /* APIKeySyncSettingsSection.swift in Sources */,
 				AA000000000000000A1236F2 /* AppearanceSettingsView.swift in Sources */,
 				A40800000000000000000001 /* LanguageSelectionEditor.swift in Sources */,
 				AA00000000000000000060 /* TranscriptionRecord.swift in Sources */,
@@ -6306,7 +6442,6 @@
 				AA16570000000000000001 /* AppLanguageText.swift in Sources */,
 				AA13320000000000000001 /* SetupWizardEngineRecommendation.swift in Sources */,
 				AA16570000000000000002 /* InstalledAppsViewModel.swift in Sources */,
-				AA00000000000000000070 /* UpdateChecker.swift in Sources */,
 				AA00000000000000000073 /* TranslationService.swift in Sources */,
 				AA00000000000000000074 /* AudioDuckingService.swift in Sources */,
 				AA00000000000000000285 /* MediaPlaybackService.swift in Sources */,
@@ -6325,9 +6460,6 @@
 				C1F000000000000000000012 /* TypeWhisperUserDataSyncStore.swift in Sources */,
 				C1F000000000000000000013 /* CloudFolderSyncEngine.swift in Sources */,
 				C1F000000000000000000014 /* CloudFolderSyncSettingsView.swift in Sources */,
-				1C1000000000000000000001 /* PremiumICloudBridgeClient.swift in Sources */,
-				1C1000000000000000000002 /* PremiumICloudBridgeShared.swift in Sources */,
-				A5C0FFEE0000000000000011 /* SharedAPIKeyKeychain.swift in Sources */,
 				C1F000000000000000000016 /* UserDataSync.swift in Sources */,
 				C1F000000000000000000017 /* PremiumSettingsView.swift in Sources */,
 				D83600000000000000000001 /* HistoryUserDataSync.swift in Sources */,
@@ -6988,11 +7120,6 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		1C1000000000000000000045 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 1C1000000000000000000040 /* TypeWhisperICloudBridge */;
-			targetProxy = 1C1000000000000000000044 /* PBXContainerItemProxy */;
-		};
 		701928C4B060B13DB9739A39 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = TypeWhisper;
@@ -7029,54 +7156,205 @@
 			target = 2AA46E212BF789FBBD2FE020 /* SpeakerDiarizationPlugin */;
 			targetProxy = BD8BF8C00922115276D97966 /* PBXContainerItemProxy */;
 		};
+		F0FA00000000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F0F500000000000000000001 /* TencentASRPlugin */;
+			targetProxy = F0F400000000000000000001 /* PBXContainerItemProxy */;
+		};
+		F0FA00000000000000000002 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F0F500000000000000000002 /* ClipboardOnlyPlugin */;
+			targetProxy = F0F400000000000000000002 /* PBXContainerItemProxy */;
+		};
+		F0FA00000000000000000003 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F0F500000000000000000003 /* LocalVectorMemoryPlugin */;
+			targetProxy = F0F400000000000000000003 /* PBXContainerItemProxy */;
+		};
+		F0FA00000000000000000004 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = DD00000000000000000009 /* Qwen3Plugin */;
+			targetProxy = F0F400000000000000000004 /* PBXContainerItemProxy */;
+		};
+		F0FA00000000000000000005 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = DD00000000000000000013 /* OpenAICompatiblePlugin */;
+			targetProxy = F0F400000000000000000005 /* PBXContainerItemProxy */;
+		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
-		1C1000000000000000000041 /* Debug */ = {
+		F0FB00000000000000000001 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = "$(TYPEWHISPER_ICLOUD_HELPER_ENTITLEMENTS)";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = "$(MARKETING_VERSION)";
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 2;
 				DEAD_CODE_STRIPPING = YES;
-				ENABLE_APP_SANDBOX = NO;
-				ENABLE_HARDENED_RUNTIME = YES;
-				GENERATE_INFOPLIST_FILE = NO;
-				ICLOUD_CONTAINER_ID = iCloud.com.typewhisper.sync.dev;
-				INFOPLIST_FILE = TypeWhisperICloudBridge/Info.plist;
+				EXPORTED_SYMBOLS_FILE = TypeWhisperPluginSDK/Plugins/TencentASRPlugin/TencentASRPlugin.exp;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "腾讯云实时语音识别";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSPrincipalClass = TencentASRPlugin;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Bundles";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../../../Frameworks",
+				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.9.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.typewhisper.mac.dev.icloudbridge;
-				PRODUCT_NAME = TypeWhisperICloudBridge;
+				MARKETING_VERSION = 1.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "local.tencentcloud.asr";
+				PRODUCT_NAME = TencentASRPlugin;
 				SKIP_INSTALL = YES;
-				SWIFT_STRICT_CONCURRENCY = targeted;
+				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 6.0;
-				TYPEWHISPER_ICLOUD_HELPER_ENTITLEMENTS = TypeWhisperICloudBridge/TypeWhisperICloudBridge.entitlements;
+				WRAPPER_EXTENSION = bundle;
 			};
 			name = Debug;
 		};
-		1C1000000000000000000042 /* Release */ = {
+		F0FB00000000000000000002 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = "$(TYPEWHISPER_ICLOUD_HELPER_ENTITLEMENTS)";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = "$(MARKETING_VERSION)";
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 2;
 				DEAD_CODE_STRIPPING = YES;
-				ENABLE_APP_SANDBOX = NO;
-				ENABLE_HARDENED_RUNTIME = YES;
-				GENERATE_INFOPLIST_FILE = NO;
-				ICLOUD_CONTAINER_ID = iCloud.com.typewhisper.sync;
-				INFOPLIST_FILE = TypeWhisperICloudBridge/Info.plist;
+				EXPORTED_SYMBOLS_FILE = TypeWhisperPluginSDK/Plugins/TencentASRPlugin/TencentASRPlugin.exp;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "腾讯云实时语音识别";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSPrincipalClass = TencentASRPlugin;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Bundles";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../../../Frameworks",
+				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.9.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.typewhisper.typewhisper-mac;
-				PRODUCT_NAME = TypeWhisperICloudBridge;
-				PROVISIONING_PROFILE_SPECIFIER = "$(TYPEWHISPER_ICLOUD_HELPER_PROFILE_SPECIFIER)";
+				MARKETING_VERSION = 1.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "local.tencentcloud.asr";
+				PRODUCT_NAME = TencentASRPlugin;
 				SKIP_INSTALL = YES;
-				SWIFT_COMPILATION_MODE = wholemodule;
-				SWIFT_STRICT_CONCURRENCY = targeted;
+				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 6.0;
-				TYPEWHISPER_ICLOUD_HELPER_ENTITLEMENTS = TypeWhisperICloudBridge/TypeWhisperICloudBridge.entitlements;
+				WRAPPER_EXTENSION = bundle;
+			};
+			name = Release;
+		};
+		F0FB00000000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				EXPORTED_SYMBOLS_FILE = TypeWhisperPluginSDK/Plugins/ClipboardOnlyPlugin/ClipboardOnlyPlugin.exp;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Clipboard Only";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSPrincipalClass = ClipboardOnlyPlugin;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Bundles";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.frank.typewhisper.clipboard-only";
+				PRODUCT_NAME = ClipboardOnlyPlugin;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 6.0;
+				WRAPPER_EXTENSION = bundle;
+			};
+			name = Debug;
+		};
+		F0FB00000000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				EXPORTED_SYMBOLS_FILE = TypeWhisperPluginSDK/Plugins/ClipboardOnlyPlugin/ClipboardOnlyPlugin.exp;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Clipboard Only";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSPrincipalClass = ClipboardOnlyPlugin;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Bundles";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.frank.typewhisper.clipboard-only";
+				PRODUCT_NAME = ClipboardOnlyPlugin;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 6.0;
+				WRAPPER_EXTENSION = bundle;
+			};
+			name = Release;
+		};
+		F0FB00000000000000000005 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				EXPORTED_SYMBOLS_FILE = TypeWhisperPluginSDK/Plugins/LocalVectorMemoryPlugin/LocalVectorMemoryPlugin.exp;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Local Vector Memory";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSPrincipalClass = LocalVectorMemoryPlugin;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Bundles";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.frank.typewhisper.memory.local-vector";
+				PRODUCT_NAME = LocalVectorMemoryPlugin;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 6.0;
+				WRAPPER_EXTENSION = bundle;
+			};
+			name = Debug;
+		};
+		F0FB00000000000000000006 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				EXPORTED_SYMBOLS_FILE = TypeWhisperPluginSDK/Plugins/LocalVectorMemoryPlugin/LocalVectorMemoryPlugin.exp;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Local Vector Memory";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSPrincipalClass = LocalVectorMemoryPlugin;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Bundles";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.frank.typewhisper.memory.local-vector";
+				PRODUCT_NAME = LocalVectorMemoryPlugin;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 6.0;
+				WRAPPER_EXTENSION = bundle;
 			};
 			name = Release;
 		};
@@ -7267,11 +7545,9 @@
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = TypeWhisper/Resources/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "TypeWhisper Dev";
+				INFOPLIST_KEY_CFBundleDisplayName = "Speechless Dev";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				INFOPLIST_KEY_LSUIElement = YES;
-				ICLOUD_CONTAINER_ID = iCloud.com.typewhisper.sync.dev;
-				ICLOUD_HELPER_BUNDLE_ID = com.typewhisper.mac.dev.icloudbridge;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -7279,12 +7555,11 @@
 				MARKETING_VERSION = 1.9.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.typewhisper.mac.dev;
 				PRODUCT_MODULE_NAME = TypeWhisper;
-				PRODUCT_NAME = "TypeWhisper Dev";
+				PRODUCT_NAME = "Speechless Dev";
 				SWIFT_OBJC_BRIDGING_HEADER = TypeWhisper/TypeWhisper-Bridging-Header.h;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_STRICT_CONCURRENCY = targeted;
 				SWIFT_VERSION = 6.0;
-				TYPEWHISPER_ICLOUD_ENABLED = YES;
 				TYPEWHISPER_MAIN_ENTITLEMENTS = TypeWhisper/Resources/TypeWhisper.entitlements;
 			};
 			name = Debug;
@@ -7302,22 +7577,20 @@
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = TypeWhisper/Resources/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Speechless;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				INFOPLIST_KEY_LSUIElement = YES;
-				ICLOUD_CONTAINER_ID = iCloud.com.typewhisper.sync;
-				ICLOUD_HELPER_BUNDLE_ID = com.typewhisper.typewhisper-mac;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
 				MARKETING_VERSION = 1.9.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.typewhisper.mac;
-				PRODUCT_NAME = TypeWhisper;
+				PRODUCT_NAME = Speechless;
 				SWIFT_OBJC_BRIDGING_HEADER = TypeWhisper/TypeWhisper-Bridging-Header.h;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_STRICT_CONCURRENCY = targeted;
 				SWIFT_VERSION = 6.0;
-				TYPEWHISPER_ICLOUD_ENABLED = YES;
 				TYPEWHISPER_MAIN_ENTITLEMENTS = TypeWhisper/Resources/TypeWhisper.entitlements;
 			};
 			name = Release;
@@ -10415,20 +10688,38 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		F0F700000000000000000001 /* Build configuration list for PBXNativeTarget "TencentASRPlugin" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F0FB00000000000000000001 /* Debug */,
+				F0FB00000000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F0F700000000000000000002 /* Build configuration list for PBXNativeTarget "ClipboardOnlyPlugin" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F0FB00000000000000000003 /* Debug */,
+				F0FB00000000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F0F700000000000000000003 /* Build configuration list for PBXNativeTarget "LocalVectorMemoryPlugin" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F0FB00000000000000000005 /* Debug */,
+				F0FB00000000000000000006 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		6A6A00000000000000000016 /* Build configuration list for PBXNativeTarget "GigaAMPlugin" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				6A6A00000000000000000014 /* Debug */,
 				6A6A00000000000000000015 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		1C1000000000000000000043 /* Build configuration list for PBXNativeTarget "TypeWhisperICloudBridge" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				1C1000000000000000000041 /* Debug */,
-				1C1000000000000000000042 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -11044,14 +11335,6 @@
 				kind = branch;
 			};
 		};
-		RR00000000000000000004 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/sparkle-project/Sparkle.git";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 2.0.0;
-			};
-		};
 		RR00000000000000000006 /* XCRemoteSwiftPackageReference "mlx-audio-swift" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/TypeWhisper/mlx-audio-swift.git";
@@ -11139,11 +11422,6 @@
 			isa = XCSwiftPackageProductDependency;
 			package = RR00000000000000000005 /* XCLocalSwiftPackageReference "TypeWhisperPluginSDK" */;
 			productName = TypeWhisperPluginSDK;
-		};
-		PP00000000000000000004 /* Sparkle */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = RR00000000000000000004 /* XCRemoteSwiftPackageReference "Sparkle" */;
-			productName = Sparkle;
 		};
 		PP00000000000000000005 /* TypeWhisperPluginSDK */ = {
 			isa = XCSwiftPackageProductDependency;
@@ -11484,6 +11762,18 @@
 		E49AFCD93B674B64BA195164 /* MLXAudioSTT */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = MLXAudioSTT;
+		};
+		F0F300000000000000000001 /* TypeWhisperPluginSDK */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = TypeWhisperPluginSDK;
+		};
+		F0F300000000000000000002 /* TypeWhisperPluginSDK */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = TypeWhisperPluginSDK;
+		};
+		F0F300000000000000000003 /* TypeWhisperPluginSDK */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = TypeWhisperPluginSDK;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
