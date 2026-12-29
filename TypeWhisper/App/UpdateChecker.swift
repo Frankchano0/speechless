@@ -63,7 +63,8 @@ final class SpeechlessUpdater: ObservableObject {
     }
 
     func downloadAndInstall() {
-        guard case .available(let info) = state else { return }
+        guard case .available(let info) = state, !isBusy else { return }
+        state = .downloading(info)
         task?.cancel()
         task = Task { [weak self] in
             await self?.performInstall(info)
@@ -184,6 +185,12 @@ final class SpeechlessUpdater: ObservableObject {
                 try? fileManager.moveItem(at: backupURL, to: installedURL)
                 throw error
             }
+
+            if isMounted {
+                _ = try? Self.runProcess("/usr/bin/hdiutil", ["detach", mountDirectory.path, "-force"])
+                isMounted = false
+            }
+            try? fileManager.removeItem(at: workDirectory)
 
             state = .restarting(info)
             do {
@@ -332,8 +339,8 @@ final class SpeechlessUpdater: ObservableObject {
         process.standardOutput = pipe
         process.standardError = pipe
         try process.run()
-        process.waitUntilExit()
         let output = String(data: pipe.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? ""
+        process.waitUntilExit()
         guard process.terminationStatus == 0 else {
             throw SpeechlessUpdateError.commandFailed(executable, process.terminationStatus, output)
         }
