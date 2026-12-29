@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		5F011E000000000000000001 /* UpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F011E000000000000000002 /* UpdateChecker.swift */; };
 		F0F200000000000000000001 /* TencentASRPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0F100000000000000000011 /* TencentASRPlugin.swift */; };
 		F0F200000000000000000002 /* TencentASRSigning.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0F100000000000000000012 /* TencentASRSigning.swift */; };
 		F0F200000000000000000003 /* TencentASRStreaming.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0F100000000000000000013 /* TencentASRStreaming.swift */; };
@@ -1336,6 +1337,7 @@
 		4D49535452414C0000000003 /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = manifest.json; sourceTree = "<group>"; };
 		4D49535452414C0000000004 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		4D49535452414C0000000005 /* MistralAIPlugin.bundle */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MistralAIPlugin.bundle; sourceTree = BUILT_PRODUCTS_DIR; };
+		5F011E000000000000000002 /* UpdateChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateChecker.swift; sourceTree = "<group>"; };
 		BB00000000000000000144 /* LinearPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LinearPlugin.swift; sourceTree = "<group>"; };
 		BB00000000000000000145 /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = manifest.json; sourceTree = "<group>"; };
 		BB00000000000000000146 /* LinearPlugin.bundle */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LinearPlugin.bundle; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -2519,6 +2521,7 @@
 				BB00000000000000000353 /* PostUpdatePromptCoordinator.swift */,
 				A11800000000000000000002 /* WhatsNewCoordinator.swift */,
 				BB00000000000000000354 /* SettingsNavigationCoordinator.swift */,
+				5F011E000000000000000002 /* UpdateChecker.swift */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -6581,6 +6584,7 @@
 				A1C0DE000000000000001313 /* ManagedSettingsView.swift in Sources */,
 				AA00000000000000000354 /* SettingsNavigationCoordinator.swift in Sources */,
 				AA00000000000000000355 /* PostUpdateLicensePromptView.swift in Sources */,
+				5F011E000000000000000001 /* UpdateChecker.swift in Sources */,
 				1F0550000000000000000001 /* IOSCompanionPromoView.swift in Sources */,
 				A11800000000000000000003 /* WhatsNewView.swift in Sources */,
 				AA00000000000000000303 /* SupporterBadgeView.swift in Sources */,
@@ -7552,7 +7556,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.9.0;
+				MARKETING_VERSION = 0.2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.typewhisper.mac.dev;
 				PRODUCT_MODULE_NAME = TypeWhisper;
 				PRODUCT_NAME = "Speechless Dev";
@@ -7584,7 +7588,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.9.0;
+				MARKETING_VERSION = 0.2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.typewhisper.mac;
 				PRODUCT_NAME = Speechless;
 				SWIFT_OBJC_BRIDGING_HEADER = TypeWhisper/TypeWhisper-Bridging-Header.h;

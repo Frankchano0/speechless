@@ -519,6 +519,17 @@ struct MenuBarView: View {
 
             Divider()
 
+            Button {
+                SettingsNavigationCoordinator.shared.navigate(to: .about)
+                MenuBarActionDispatcher.performAfterMenuDismissal {
+                    ManagedAppWindowOpener.shared.open(id: "settings")
+                }
+                SpeechlessUpdater.shared.checkForUpdates()
+            } label: {
+                Label("检查更新…", systemImage: "arrow.triangle.2.circlepath")
+            }
+            .disabled(SpeechlessUpdater.shared.isBusy)
+
             Button(String(localized: "Quit")) {
                 NSApplication.shared.terminate(nil)
             }

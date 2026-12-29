@@ -15,7 +15,20 @@
 
 ## 下载与更新包
 
-每次发布 Release 均必须同时提供 **DMG 安装镜像**（`Speechless-v<version>.dmg`）与完整的 GPLv3 对应源码压缩包；后续更新沿用此发布规范，不得只发 zip 或源码包。
+每次发布 Release 均必须同时提供 **DMG 安装镜像**（`Speechless-v<version>.dmg`）、`SHA256SUMS.txt` 校验文件与完整的 GPLv3 对应源码压缩包；后续更新沿用此发布规范，不得只发 zip 或源码包。
+
+## 应用内更新
+
+Speechless 0.2.0 起在「设置 → 关于」和菜单栏提供「检查更新」。点击后只查询本仓库 GitHub Releases（`Frankchano0/speechless`）的 latest Release，不会访问官方 TypeWhisper 更新服务器。发现更新的版本时：
+
+1. 读取 Release 中的 `Speechless-v<version>.dmg` 与 `SHA256SUMS.txt`；
+2. 下载并校验 DMG 的 SHA-256；
+3. 挂载 DMG，校验新应用的 Bundle ID、版本号和 `codesign --verify --deep --strict`；
+4. 替换 `/Applications/Speechless.app` 并重启应用。
+
+请先把 `Speechless.app` 放进「应用程序」文件夹，并保持文件可写；直接从下载目录或 DMG 运行时，应用会提示先移动到「应用程序」。如果新版 Release 缺少 DMG 或 `SHA256SUMS.txt`，自动更新会停止并显示原因。
+
+发布新版本时可使用 `scripts/release-dmg.sh <version> <path-to-built-Speechless.app>` 生成签名 DMG、`SHA256SUMS.txt` 与源码包。
 
 ## 配置 Skill
 
